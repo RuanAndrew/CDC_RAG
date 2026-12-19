@@ -18,6 +18,12 @@ from currency import OUTDATED_NOTE, possibly_outdated
 from extract import detect_cdc_page_range, extract_legal_sections, extract_pdf_pages, sanity_report
 from indexing import DEFAULT_CHROMA_DIR, index_chunks, load_active_manifest, write_jsonl_atomic
 from llm import describe_citation_issues, finalize_answer, generate_answer, get_model_presets
+from memory import (
+    DEFAULT_MEMORY_STRATEGY,
+    DEFAULT_WINDOW_TURNS,
+    MEMORY_STRATEGIES,
+    ShortTermMemory,
+)
 from retrieval import Retriever, contextualize_query
 
 APP_TITLE = "CDC em Linguagem Simples"
@@ -280,7 +286,28 @@ with st.sidebar:
         "Limite de tokens da resposta", min_value=300, max_value=8000, value=2000, step=100,
         help="Modelos de raciocínio gastam parte desse limite pensando; aumente se a resposta vier vazia.",
     )
-    if st.button("Limpar conversa"):
+
+    st.divider()
+    st.subheader("Memória de curto prazo")
+    memory_strategy_ids = list(MEMORY_STRATEGIES)
+    memory_strategy = st.selectbox(
+        "Estratégia de memória",
+        options=memory_strategy_ids,
+        index=memory_strategy_ids.index(DEFAULT_MEMORY_STRATEGY),
+        format_func=lambda key: MEMORY_STRATEGIES[key]["label"],
+    )
+    window_turns = st.slider(
+        "Turnos na janela",
+        min_value=1,
+        max_value=10,
+        value=DEFAULT_WINDOW_TURNS,
+        disabled=(memory_strategy == "full"),
+        help="Cada turno corresponde a 1 pergunta do usuário + 1 resposta do assistente.",
+    )
+    short_term_memory = ShortTermMemory(strategy=memory_strategy, window_turns=int(window_turns))
+    st.caption(f"**Justificativa:** {short_term_memory.justification}")
+
+    if st.button("Limpar conversa e memória"):
         st.session_state["chat_history"] = []
         st.rerun()
 
@@ -445,6 +472,62 @@ else:
 # Chat RAG
 st.divider()
 st.header("2. Pergunte sobre seus direitos")
+
+active_memory_preview = short_term_memory.build_context(st.session_state.get("chat_history", []))
+with st.expander(
+    f"🧠 O que o assistente lembra agora — {active_memory_preview['strategy_label']}",
+    expanded=False,
+):
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Total na conversa", f"{active_memory_preview['total_messages']} msgs")
+    m2.metric("Enviadas ao modelo", f"{active_memory_preview['retained_messages']} msgs")
+    dropped_label = (
+        "Compactadas no resumo" if memory_strategy == "summary" else "Descartadas da memória"
+    )
+    m3.metric(dropped_label, f"{active_memory_preview['dropped_messages']} msgs")
+
+    if active_memory_preview["total_messages"] == 0:
+        st.caption("Faça uma pergunta abaixo para ver a memória de curto prazo sendo preenchida.")
+    else:
+        if memory_strategy == "full":
+            st.info(
+                f"Modo **Histórico completo**: todas as **{active_memory_preview['total_messages']} mensagens** "
+                "desta conversa serão enviadas ao modelo na próxima pergunta."
+            )
+        elif memory_strategy == "summary":
+            if active_memory_preview["dropped_messages"] > 0:
+                st.info(
+                    f"Modo **Sumarização + janela**: as **{active_memory_preview['dropped_messages']} mensagens "
+                    f"mais antigas** foram compactadas no resumo abaixo, e as últimas "
+                    f"**{active_memory_preview['retained_messages']} mensagens** seguem completas."
+                )
+            else:
+                st.info(
+                    f"Modo **Sumarização + janela** (janela de {window_turns} turno(s) = {window_turns * 2} msgs): "
+                    "todas as mensagens ainda cabem na janela; quando ultrapassar, as mais antigas viram resumo."
+                )
+        else:
+            if active_memory_preview["dropped_messages"] > 0:
+                st.info(
+                    f"Modo **Janela deslizante**: o modelo receberá apenas as últimas "
+                    f"**{active_memory_preview['retained_messages']} mensagens** e descartará "
+                    f"**{active_memory_preview['dropped_messages']} mais antigas**."
+                )
+            else:
+                st.info(
+                    f"Modo **Janela deslizante** (janela de {window_turns} turno(s) = {window_turns * 2} msgs): "
+                    "todas as mensagens ainda cabem na janela; quando ultrapassar, as mais antigas serão descartadas."
+                )
+
+        if active_memory_preview["summary"]:
+            st.markdown("**📝 Resumo dos turnos antigos (enviado no topo da memória):**")
+            st.warning(active_memory_preview["summary"])
+
+        st.markdown("**💬 Mensagens recentes na janela ativa (enviadas ao modelo):**")
+        for msg in active_memory_preview["messages"]:
+            speaker = "🧑 Você" if msg["role"] == "user" else "🤖 Assistente"
+            st.markdown(f"- **{speaker}:** {msg['content']}")
+
 if not manifest:
     st.info("Depois de indexar um PDF, a caixa de perguntas ficará disponível.")
 else:
@@ -468,11 +551,9 @@ else:
                         manifest["embedding_model"],
                         rerank_enabled,
                     )
-                    previous_questions = [
-                        message["content"]
-                        for message in st.session_state["chat_history"][:-1]
-                        if message.get("role") == "user"
-                    ][-5:]
+                    prior_history = st.session_state["chat_history"][:-1]
+                    memory_context = short_term_memory.build_context(prior_history)
+                    previous_questions = memory_context["recent_user_questions"]
                     retrieval_query = contextualize_query(prompt, previous_questions)
                     hits = retriever.search(
                         retrieval_query,
@@ -503,6 +584,7 @@ else:
                             api_key=api_key,
                             temperature=temperature,
                             conversation_history=previous_questions,
+                            memory_context=memory_context,
                             max_tokens=int(max_tokens),
                         )
                     answer, citation_report = finalize_answer(raw_answer, hits)
