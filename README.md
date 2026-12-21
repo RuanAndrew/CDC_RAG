@@ -191,13 +191,6 @@ python eval_agent/score_blind_review.py
 ## 8. Vídeo de demonstração
 
 - **Link do vídeo:** [Demonstração do Agente CDC — TEIA 2ª Unidade (YouTube)](https://youtu.be/G3yvnj8a4HI)
-- **Roteiro coberto:**
-  1. Caso completo dentro do prazo decadencial com arrependimento vencido (antes × depois);
-  2. Caso com prazo vencido (ex.: 30 dias do Art. 18 § 1º ultrapassados);
-  3. Caso incompleto ("Comprei há 12 dias e o celular não liga") em que o agente pergunta antes de concluir;
-  4. Pergunta geral de controle (apenas `buscar_cdc`);
-  5. Pergunta fora de escopo (abstenção sem ferramentas);
-  6. Fluxo HITL com rejeição (nenhum arquivo gravado) e aprovação/edição com download do rascunho.
 
 ---
 
