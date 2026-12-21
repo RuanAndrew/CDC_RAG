@@ -38,10 +38,10 @@ DEFAULT_MAX_TOKENS = 2000
 # a lógica de recuperação e o prompt jurídico permanecem independentes do provedor.
 LLM_PRESETS: dict[str, dict[str, str]] = {
     "ollama_local": {
-        "label": "Ollama Local — Qwen 2.5 (1.5B)",
+        "label": "Ollama Local — Qwen 2.5 (7B)",
         "provider": "ollama",
         "base_url": "http://localhost:11434",
-        "model": "qwen2.5:1.5b",
+        "model": "qwen2.5:7b",
         "api_key_env": "",
     },
     "ollama_cloud_deepseek": {
@@ -267,7 +267,7 @@ def generate_answer(
     hits: list[dict[str, Any]],
     *,
     provider: str = "ollama",
-    model: str = "qwen2.5:1.5b",
+    model: str = "qwen2.5:7b",
     base_url: str = "http://localhost:11434",
     api_key: str = "",
     temperature: float = 0.2,

@@ -122,3 +122,91 @@ flowchart TD
 ```
 
 ---
+
+## 5. Arquitetura do Agente (2ª Unidade)
+
+Mostra como o RAG da 1ª Unidade passa a atuar como a ferramenta `buscar_cdc` dentro do agente LangChain, ao lado de extração estruturada de fatos, cálculo determinístico de prazos, geração de reclamação com HITL, memória e rastreabilidade.
+
+```mermaid
+flowchart LR
+    USER["Usuário"] --> UI["Interface Streamlit (app_agent.py)"]
+    UI --> RUNNER["AgentSessionRunner (agent/build.py)"]
+
+    subgraph MEM["Memória de Curto Prazo (R2)"]
+        WIN["Janela por turnos completos"]
+        SHEET["Ficha estruturada do caso"]
+    end
+
+    subgraph CORE["Orquestração LangChain (create_agent)"]
+        LLM["ChatModel (Ollama / OpenAI / Anthropic)"]
+        LIM["ModelCallLimitMiddleware (limite de passos)"]
+        HITL["HumanInTheLoopMiddleware (pausa / aprovação)"]
+    end
+
+    subgraph TOOLS["Ferramentas com Schema Pydantic (R1)"]
+        T1["buscar_cdc (Retriever + SourceRegistry S#)"]
+        T2["extrair_fatos_caso (regras + fatos faltantes)"]
+        T3["calcular_prazo (datetime, sem eval)"]
+        T4["gerar_reclamacao (escrita sanitizada)"]
+    end
+
+    DB[("ChromaDB (CDC 2026)")] --> T1
+    RUNNER <--> MEM
+    RUNNER --> CORE
+    CORE --> T1
+    CORE --> T2
+    CORE --> T3
+    HITL -->|"somente após approve / edit"| T4
+    T4 --> OUT["data/outputs/*.md"]
+
+    T1 --> REG["SourceRegistry (S# estáveis)"]
+    REG --> FIN["finalize_answer + needs_review"]
+    RUNNER --> TRACE["data/traces/*.jsonl (R3)"]
+    FIN --> UI
+    TRACE --> UI
+```
+
+---
+
+## 6. Laço do Agente e Confirmação Humana (HITL)
+
+Detalha as trajetórias escolhidas dinamicamente pelo LLM (caso completo, caso incompleto, pergunta geral e fora de escopo), a proteção por limite de iterações e a interrupção antes de gravar qualquer arquivo no disco.
+
+```mermaid
+flowchart TD
+    IN["Mensagem do usuário"] --> TRIM["Cortar janela por turnos + injetar ficha no prompt"]
+    TRIM --> MODEL["Chamada ao LLM"]
+
+    MODEL --> LIM{"Excedeu limite de iterações?"}
+    LIM -- Sim --> STOP["Interromper com aviso e gravar trace JSONL"]
+    LIM -- Não --> DEC{"Qual decisão do LLM?"}
+
+    DEC -- "Fora de escopo" --> ABS["Abstenção (0 ferramentas)"]
+    DEC -- "Pergunta geral" --> B1["buscar_cdc"]
+    DEC -- "Caso concreto" --> EXT["extrair_fatos_caso (mescla ficha)"]
+
+    EXT --> MISS{"Existem fatos faltantes?"}
+    MISS -- Sim --> ASK["Perguntar fatos faltantes ao usuário"]
+    MISS -- Não --> B2["buscar_cdc (1 ou mais buscas)"]
+
+    B2 --> PRAZO["calcular_prazo (determinístico)"]
+    PRAZO --> NEED_DOC{"Usuário pediu rascunho?"}
+    NEED_DOC -- Não --> FINAL["finalize_answer (resolve S# e audita citações)"]
+    NEED_DOC -- Sim --> PAUSE["HITL pausa antes de gerar_reclamacao"]
+
+    PAUSE --> HUMAN{"Decisão humana na UI"}
+    HUMAN -- "Aprovar" --> WRITE["Executar gerar_reclamacao em data/outputs/"]
+    HUMAN -- "Editar" --> VALID{"ReclamacaoInput válido?"}
+    VALID -- Não --> PAUSE
+    VALID -- Sim --> WRITE
+    HUMAN -- "Rejeitar" --> REJ["Nenhum arquivo gravado; informar recusa ao LLM"]
+
+    B1 --> FINAL
+    WRITE --> FINAL
+    REJ --> FINAL
+    ASK --> LOG["Gravar data/traces/*.jsonl e exibir trajetória + fontes"]
+    ABS --> LOG
+    FINAL --> LOG
+```
+
+---

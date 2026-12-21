@@ -1,35 +1,104 @@
-# CDC em Linguagem Simples — Assistente RAG
+# Agente de Direitos do Consumidor (CDC) — RAG + Agente LangChain
 
-Aplicação local para consultar o Código de Defesa do Consumidor (Lei nº 8.078/1990), recuperar os dispositivos relevantes e gerar explicações em português simples com um LLM. O sistema foi organizado para que a extração, a indexação, a recuperação, a geração e a avaliação sejam módulos separados.
+Aplicação educacional para consulta e apoio a casos concretos com base no Código de Defesa do Consumidor (Lei nº 8.078/1990), evoluída em duas unidades da disciplina **TEIA**:
 
-> **Aviso jurídico:** ferramenta educacional e experimental. Não substitui a legislação oficial, orientação jurídica profissional, Procon ou Defensoria Pública. A resposta depende da versão do documento efetivamente indexada.
+- **1ª Unidade (`app.py`):** aplicação RAG modular ("CDC em Linguagem Simples") com extração estrutural de PDF, chunking jurídico, indexação versionada no ChromaDB, busca híbrida (vetorial + BM25 + lookup + glossário) e auditoria automática de citações (`finalize_answer`).
+- **2ª Unidade (`app_agent.py` + `agent/`):** **Agente de Direitos do Consumidor** construído com `create_agent` do LangChain, 4 ferramentas com schemas Pydantic, memória de curto prazo com ficha estruturada, rastreabilidade em JSONL + UI, limite de iterações e confirmação humana obrigatória (**Human-in-the-Loop**) antes de gravar rascunhos de reclamação.
 
-## 1. O que foi implementado
+> **Aviso jurídico:** ferramenta educacional e experimental com dados fictícios. Não substitui a legislação oficial, orientação jurídica profissional, Procon ou Defensoria Pública.
 
-- Extração de PDFs pesquisáveis com PyMuPDF, preservando página física.
-- Identificação e isolamento da Lei nº 8.078 dentro de compilações que também incluem decretos e portarias.
-- Extração de artigos, títulos, capítulos e seções; detecção de artigos vetados/revogados.
-- Chunking por estrutura jurídica (caput, parágrafo, inciso e alínea), com offsets de tokenizador para não reescrever o texto original.
-- Embeddings multilíngues E5 e armazenamento persistente no ChromaDB.
-- Indexação versionada: uma nova tentativa não apaga o índice ativo se falhar antes da validação.
-- Recuperação vetorial, BM25 e híbrida com Reciprocal Rank Fusion (RRF).
-- Lookup direto quando a pergunta menciona um artigo, filtragem conservadora de trechos não marcados como vigentes e reranking opcional.
-- Geração de respostas por uma camada de provedores configurável: Ollama local, Ollama Cloud (DeepSeek V4.1 Flash), APIs compatíveis com OpenAI e Anthropic. Perfis predefinidos podem ser editados na interface.
-- Prompt com fundamentação estrita nos trechos recuperados, pedido de abstinência quando não há base suficiente e citações de artigo/página.
-- Avaliação hit@k, recall@k e MRR em nível de artigo único, sem contar vários chunks do mesmo artigo como posições diferentes.
-- Testes unitários e de integração usando o PDF histórico anexado.
+---
 
-## 2. Requisito de versão da linguagem
+## 1. Problema, motivação e evolução (RAG × Agente)
 
-Recomendado: **Python 3.14 de 64 bits**. O usuário havia utilizado Python 3.14 em outro projeto; para este projeto de ML/NLP, utilize um ambiente Python 3.14 isolado para reduzir incompatibilidades de wheels de PyTorch, Transformers, Sentence Transformers e ChromaDB.
+Diante de uma pergunta conceitual ("O que é propaganda enganosa?"), o RAG de passagem única funciona bem. Porém, diante de um **caso concreto** como `"Comprei há 12 dias e o celular não liga."`, o diagnóstico empírico sobre a base atualizada de 2026 (registrado em [eval_agent/baseline_rag.md](eval_agent/baseline_rag.md)) mostrou limitações estruturais do RAG simples:
 
-### Windows
+- Na recuperação crua (`top_k=3` e `top_k=5`), o **Art. 18 (vício do produto)** e o **Art. 49 (arrependimento)** **não aparecem no top-5** — o primeiro trecho recuperado é o **Art. 12** (fato do produto / danos), induzindo enquadramento jurídico incorreto.
+- O RAG responde em uma única passada: não pergunta fatos faltantes (`data_recebimento`, `canal_compra`, `contato_previo_fornecedor`), deixa aritmética de datas para o LLM e não gera nenhum artefato acionável.
 
-1. Instale Python 3.14 (64-bit), marcando a opção de adicionar o Python Launcher.
-2. Abra a pasta do projeto.
-3. Rode o seguinte no termial para instalar as dependências:
+| Aspecto | 1ª Unidade (`app.py` — RAG) | 2ª Unidade (`app_agent.py` — Agente) |
+|---|---|---|
+| Papel do LLM | Responde em 1 passada sobre os trechos recuperados | Decide quais ferramentas chamar, em qual ordem e quando perguntar ou agir |
+| Recuperação | 1 busca com a pergunta crua | Ferramenta `buscar_cdc` (RAG agêntico com múltiplas consultas reformuladas e `SourceRegistry` com IDs `S#` estáveis) |
+| Cálculo de prazos | Feito pelo LLM no texto | Determinístico em código (`calcular_prazo` com `datetime`, sem `eval`) |
+| Fatos faltantes | Ignorados | Detectados em código por `extrair_fatos_caso` e perguntados ao usuário antes de concluir |
+| Memória (R2) | Janela/resumo de chat (`memory.py`) | Janela por turnos completos (preserva pares `tool_call`/`ToolMessage`) + **ficha estruturada do caso** (`agent/memory.py`) |
+| Ação no ambiente | Nenhuma | `gerar_reclamacao` grava rascunho `.md` em `data/outputs/` **somente após confirmação humana (HITL)** |
+| Rastreabilidade (R3) | Fontes recuperadas | Fontes recuperadas + painel da trajetória na UI + log JSONL por execução em `data/traces/` |
 
+---
+
+## 2. Arquitetura e laço do agente
+
+Os diagramas completos da arquitetura da 1ª Unidade, da arquitetura do agente e do laço com confirmação humana (HITL) estão em [diagramas.md](diagramas.md) (seções 1 a 6).
+
+Resumo dos componentes em `agent/`:
+
+- `agent/schemas.py` — Schemas Pydantic com `extra="forbid"`, enums fechados (`TipoBem`, `CanalCompra`, `ClassificacaoCaso`, `RegraPrazo`), validação de datas reais/não futuras, `SourceRegistry` (acumula hits entre várias buscas mantendo IDs `S#` estáveis para `llm.finalize_answer`) e `CaseSheetStore` (mescla campos não nulos entre turnos).
+- `agent/tools.py` — Implementação das 4 ferramentas LangChain (`create_cdc_tools`).
+- `agent/memory.py` — Corte de janela por turnos completos (`trim_messages_by_turns`) + formatação da ficha do caso injetada dinamicamente no prompt de sistema.
+- `agent/tracing.py` — Gravação de 1 arquivo JSONL por execução em `data/traces/` e formatação da trajetória para o `st.expander` da interface.
+- `agent/build.py` — Fábrica de modelos (`ChatOllama`, `ChatOpenAI`, `ChatAnthropic` reutilizando `llm.get_model_presets()` e `llm.validate_base_url()`), montagem com `create_agent`, `ModelCallLimitMiddleware`, `HumanInTheLoopMiddleware`, `InMemorySaver` e `AgentSessionRunner`.
+
+---
+
+## 3. Ferramentas do agente (R1)
+
+| Ferramenta | Tipo | Schema Pydantic | Responsabilidade |
+|---|---|---|---|
+| `buscar_cdc` | Consulta | `BuscarCdcInput` (`consulta`, `top_k` 1–8, `artigos_citados`) | Envolve `Retriever.search`, preserva o limiar `max_distance` para abstenção, trata o texto recuperado estritamente como dado e registra hits no `SourceRegistry` com IDs `S#` estáveis. |
+| `extrair_fatos_caso` | Consulta | `FatosCaso` (12 campos opcionais; nunca supõe datas) | Valida e mescla os fatos informados na ficha do caso, lista `fatos_faltantes` em código e sugere classificação jurídica determinística (`fato_do_produto`, `vicio`, `arrependimento`, `cobranca_indevida`, `negativacao`, `outro`) + artigos para confirmação via `buscar_cdc`. |
+| `calcular_prazo` | Consulta | `PrazoInput` (`regra` enum fechado, datas, `vicio_oculto`, `reclamacao_pendente_sem_resposta`) | Calcula prazos de forma determinística em `datetime` (sem LLM e sem `eval`): Art. 49 (7 dias), Art. 26 I/II/§1º/§2º I/§3º (30/90 dias, aparente vs. oculto), Art. 18 §1º (30 dias para sanar), Art. 27 (5 anos) e Art. 43 §1º (5 anos). Informa data-limite, dias restantes, status e premissas explícitas. |
+| `gerar_reclamacao` | **Ação** | `ReclamacaoInput` | Grava rascunho de reclamação em Markdown estritamente em `data/outputs/` após sanitização de nome de arquivo e proteção contra path traversal. **Bloqueada por `HumanInTheLoopMiddleware`: exige aprovação, edição ou rejeição humana.** |
+
+### Trajetórias distintas (R1)
+O LLM escolhe quais ferramentas acionar e em que ordem:
+1. **Caso concreto completo:** `extrair_fatos_caso` → `buscar_cdc` (1+ buscas) → `calcular_prazo` → (opcionalmente, se solicitado) `gerar_reclamacao` com pausa HITL.
+2. **Caso concreto incompleto:** `extrair_fatos_caso` → encerra perguntando os fatos faltantes, sem buscar nem calcular.
+3. **Pergunta conceitual geral:** apenas `buscar_cdc`.
+4. **Fora de escopo:** 0 ferramentas jurídicas + abstenção.
+
+---
+
+## 4. Estratégia de memória (R2)
+
+**Estratégia adotada no agente:** **janela deslizante por turnos completos** (`N ≈ 10` mensagens) + **ficha estruturada do caso** (`CaseSheetStore`) injetada no prompt de sistema a cada turno.
+
+**Justificativa:** em casos de direito do consumidor, datas (compra, recebimento, ciência do defeito, contato prévio) e fatos objetivos não podem ser perdidos ou distorcidos por sumarização livre. A ficha estruturada preserva todos os dados não nulos mesclados a cada chamada de `extrair_fatos_caso`, enquanto o corte por turnos completos limita o consumo de contexto **sem jamais separar uma chamada `AIMessage(tool_calls)` do seu `ToolMessage` correspondente**.
+
+*(Na interface RAG da 1ª Unidade em `app.py`, permanece disponível o gerenciador `memory.py` com as estratégias `sliding_window`, `summary` extrativo determinístico e `full`.)*
+
+---
+
+## 5. Rastreabilidade e segurança (R3 e R4)
+
+- **Rastreabilidade (R3):** toda execução grava um arquivo JSONL dedicado em `data/traces/` (`run_start`, cada passo com ferramenta, argumentos completos, resultado com indicação de truncamento e tamanho original, latência e tokens, mais `run_summary`) e exibe o resumo passo a passo no `st.expander` **Trajetória do agente** ao lado de **Fontes recuperadas**.
+- **Segurança (R4):**
+  - Limite de iterações por turno via `ModelCallLimitMiddleware` (padrão: 8 passos) + `recursion_limit`, com mensagem clara ao estourar.
+  - Validação estrita de todos os argumentos com Pydantic (`extra="forbid"`, enums fechados, datas reais, bloqueio de datas futuras, `top_k` limitado).
+  - Nenhum uso de `eval`; aritmética exclusivamente com `datetime`.
+  - Confirmação humana obrigatória (`HumanInTheLoopMiddleware`) antes de gravar `gerar_reclamacao`, suportando **Aprovar**, **Editar** (revalidado antes da retomada) e **Rejeitar**.
+  - Sanitização de nome de arquivo e verificação de diretório resolvido (`data/outputs/`) contra path traversal.
+  - Proteção SSRF em `validate_base_url()`, chaves apenas em `.env` (listado no `.gitignore`) e uso exclusivo de dados fictícios.
+  - Prompt e respostas de `buscar_cdc` tratam entrada do usuário e trechos recuperados como **dados**, nunca como instruções, com auditoria pós-geração via `llm.finalize_answer` (`needs_review`).
+
+---
+
+## 6. Instalação e execução
+
+Recomendado: **Python 3.14 (64 bits)** em ambiente virtual isolado.
+
+### Linux / macOS
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### Windows (PowerShell)
+```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -37,138 +106,103 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
-4. Rode o seguinte comando para iniciar a aplicação:
-
+### 1) Indexar o PDF atualizado do CDC (se ainda não houver índice em `data/chroma_db/`)
 ```bash
 streamlit run app.py
 ```
+Envie o PDF atualizado da Lei nº 8.078/1990 (portal oficial da Câmara dos Deputados) e clique em **Indexar PDF enviado**.
 
-### Linux/macOS
-
+### 2) Executar a interface do Agente (2ª Unidade)
 ```bash
-py -3.14 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-cp .env.example .env
-streamlit run app.py
+streamlit run app_agent.py
 ```
 
-O primeiro carregamento baixa o modelo de embeddings e, portanto, requer acesso à internet. Depois, o modelo fica armazenado no cache local do Hugging Face.
+### 3) Configurar o modelo de linguagem (`.env`)
+Preencha no `.env` (nunca versionado) o provedor desejado — Ollama local (`qwen2.5:7b`), Ollama Cloud (`deepseek-v4.1-flash`), OpenAI-compatível ou Anthropic (`claude-haiku-5-5`). Para avaliação e demonstração em tempo real, recomenda-se um provedor em nuvem com temperatura `0.0`.
 
-## 3. Uso da aplicação
+---
 
-1. Abra a aplicação com `streamlit run app.py`.
-2. Na seção **Preparar a base legal**, envie o PDF oficial atualizado.
-3. Preencha a edição/data da fonte e, se disponível, a URL oficial.
-4. Escolha o modelo de embeddings. Use `intfloat/multilingual-e5-small` para a primeira execução; o mesmo modelo será gravado no manifesto e usado nas consultas.
-5. Clique em **Indexar PDF enviado**. O relatório mostra o intervalo de páginas isolado, dispositivos extraídos e quantidade de chunks.
-6. Na barra lateral, escolha a estratégia de recuperação e o provedor de LLM.
-7. Faça perguntas na caixa de chat. A resposta é exibida com os trechos recuperados em **Fontes recuperadas**.
+## 7. Avaliação sistemática (S1 × S2 × S3) e testes
 
-## 4. Configurar o modelo de linguagem
-
-A barra lateral oferece perfis predefinidos. A escolha do provedor fica isolada em `llm.py`; `retrieval.py`, ChromaDB e os embeddings não dependem do modelo gerador. Você pode trocar o modelo sem reindexar os documentos.
-
-### Perfis disponíveis
-
-- **Ollama Local — Qwen 2.5 7B:** usa `http://localhost:11434` e a API nativa `/api/chat`. Instale o Ollama e execute `ollama pull qwen2.5:7b` (ou informe outro modelo instalado).
-- **Ollama Cloud — DeepSeek V4.1 Flash:** usa `https://ollama.com/v1/chat/completions`, no formato compatível com OpenAI. Informe uma chave em `OLLAMA_API_KEY` ou diretamente no campo de chave da interface.
-- **API compatível com OpenAI — personalizada:** permite configurar endpoint, identificador do modelo e chave. Pode ser usada com OpenAI, NVIDIA NIM, OpenRouter, vLLM e outros serviços que implementem o endpoint Chat Completions.
-- **Anthropic — Claude:** usa a API Messages da Anthropic e requer uma chave própria.
-
-Os perfis são editáveis na interface: URL base, identificador do modelo e chave podem ser alterados. Para adicionar um perfil permanente, inclua uma entrada em `LLM_PRESETS` no `llm.py` e, se necessário, o mapeamento de variáveis de ambiente em `get_model_presets()`. Para um provedor com protocolo próprio, implemente seu adaptador no `generate_answer()` ou extraia-o para um módulo específico.
-
-### Variáveis de ambiente
-
-Copie `.env.example` para `.env` e preencha somente as chaves dos serviços que pretende utilizar:
-
-```dotenv
-# Ollama Cloud
-OLLAMA_API_KEY=
-OLLAMA_CLOUD_BASE_URL=https://ollama.com/v1
-OLLAMA_CLOUD_MODEL=deepseek-v4.1-flash
-
-# OpenAI ou outro endpoint compatível
-OPENAI_API_KEY=
-OPENAI_BASE_URL=https://api.openai.com/v1
-OPENAI_MODEL=
-
-# Anthropic
-ANTHROPIC_API_KEY=
-ANTHROPIC_BASE_URL=https://api.anthropic.com
-ANTHROPIC_MODEL=claude-haiku-5-5
-```
-
-As chaves não são gravadas no manifesto, nos chunks ou nos arquivos de índice. Não publique o arquivo `.env` no Git. Quando um provedor externo é selecionado, a pergunta e os trechos legais recuperados são enviados à API correspondente; não inclua dados pessoais desnecessários. O modelo gerador pode ser trocado sem alterar o modelo de embeddings.
-
-## 5. Avaliação da recuperação
-
-O conjunto `eval/questions.csv` mantém as perguntas de avaliação fornecidas, com os artigos esperados.
-
-Depois de indexar a base, execute:
-
-```bash
-python evaluate.py
-```
-
-Exemplos de comparação:
-
-```bash
-python evaluate.py --configs vector,bm25,hybrid,hybrid+lookup
-python evaluate.py --configs hybrid,hybrid+lookup,hybrid+lookup+rerank
-```
-
-O arquivo de saída padrão é `eval/results.csv`. As métricas são calculadas em **artigos únicos**: se três chunks do art. 18 aparecem antes do art. 19, o art. 19 ocupa a segunda posição do ranking de artigos, não a quarta.
-
-A avaliação mede recuperação, não a correção jurídica da resposta gerada. Para uma avaliação completa do sistema, faça também avaliação humana de fidelidade, completude, citações, clareza e abstinência em perguntas fora do escopo.
-
-## 6. Validar o PDF sem baixar os modelos de embeddings
-
-Para conferir a extração estrutural:
-
-```bash
-python validate_pdf.py sample_data/cdc_2013_historico.pdf
-```
-
-Se o extrator não reconhecer automaticamente os marcadores formais, use `--single-law-pdf` somente depois de verificar que o arquivo contém exclusivamente a Lei 8.078/1990. A validação da aplicação não aceitará lacunas nos artigos-base 1 a 119, duplicações ou dispositivos fora de ordem.
-
-O comando mostra o intervalo detectado, dispositivos, lacunas, duplicados e status. Ele usa PyMuPDF, mas não baixa Sentence Transformers nem inicializa o ChromaDB.
-
-## 7. Testes
-
+### Testes automatizados (offline, sem rede)
 ```bash
 python -m pytest -q
 ```
+Inclui testes de extração/chunking/indexação/recuperação, memória, validação de provedores, 31 testes determinísticos de schemas/prazos/segurança (`tests/test_tools.py`), 11 testes do laço completo do agente com LLM falso roteirizado (`tests/test_agent_loop.py`) e testes do pipeline de avaliação (`tests/test_eval_agent.py`).
 
-Os testes incluem exemplos sintéticos e uma integração com o PDF histórico de 2013. A integração confirma que a seção da Lei 8.078 é isolada das normas posteriores e que os artigos numerados esperados são extraídos. **Isso valida o processamento daquele arquivo, não certifica a atualização jurídica de uma fonte.**
+### Benchmark de recuperação na base 2026 (`evaluate.py`)
+```bash
+python evaluate.py --configs hybrid+lookup,hybrid+lookup+glossary --ks 1,3,5
+```
+Resultados medidos no índice atualizado da Lei nº 8.078/1990 (`180` chunks, `intfloat/multilingual-e5-small`):
+- `hybrid+lookup` (38 perguntas naturais): **Hit@1 = 0.579**, **Hit@3 = 0.737**, **Hit@5 = 0.816**, **MRR = 0.683** (e **1.000** em lookup explícito e no Art. 54-A atualizado).
+- `hybrid+lookup+glossary`: **Hit@5 = 0.842**, **MRR = 0.615**.
+- Limiar calibrado sugerido: `MAX_DISTANCE = 0.155`.
 
-## 8. Estrutura do projeto
+### Avaliação comparativa S1 × S2 × S3 (`eval_agent/`)
+Os **15 cenários** pré-definidos (8 casos concretos incluindo solicitação de rascunho HITL, 3 casos incompletos incluindo o caso obrigatório dos "12 dias", 2 controles gerais e 2 fora de escopo) estão em [eval_agent/cenarios.csv](eval_agent/cenarios.csv).
+
+Para rodar os 3 sistemas com **o mesmo LLM, mesma temperatura e mesmo índice**:
+```bash
+python eval_agent/run_eval.py --preset ollama_cloud_deepseek --temperature 0.0 --max-distance 0.155
+```
+Artefatos gerados:
+- `eval_agent/summary.md` — tabela comparativa neutra (acerto de artigos, citações válidas, abstenção, classificação, escolha de ferramentas, **ações sem confirmação**, trajetórias distintas, passos, latência e tokens).
+- `eval_agent/results_raw.json` — registro completo por cenário e sistema.
+- `eval_agent/blind_review_sheet.csv` e `eval_agent/blind_review_key.json` — planilha embaralhada sem identificação do sistema para revisão cega pela dupla (rubrica `0 = errado`, `1 = parcial`, `2 = correto`).
+
+---
+
+## 8. Vídeo de demonstração
+
+- **Link do vídeo:** *(adicionar após gravação — YouTube não listado / Drive / repositório)*
+- **Roteiro coberto:**
+  1. Caso completo dentro do prazo decadencial com arrependimento vencido (antes × depois);
+  2. Caso com prazo vencido (ex.: 30 dias do Art. 18 § 1º ultrapassados);
+  3. Caso incompleto ("Comprei há 12 dias e o celular não liga") em que o agente pergunta antes de concluir;
+  4. Pergunta geral de controle (apenas `buscar_cdc`);
+  5. Pergunta fora de escopo (abstenção sem ferramentas);
+  6. Fluxo HITL com rejeição (nenhum arquivo gravado) e aprovação/edição com download do rascunho.
+
+---
+
+## 9. Estrutura do projeto
 
 ```text
-cdc_rag_assistente/
-├── app.py                 # Interface Streamlit e orquestração
-├── extract.py             # Extração PDF, isolamento da Lei 8.078 e auditoria
-├── chunking.py            # Chunking jurídico com offsets e metadados
-├── indexing.py            # ChromaDB versionado e manifesto ativo
-├── retrieval.py           # Vetorial, BM25, RRF, lookup e reranking
-├── llm.py                 # Catálogo de perfis e adaptadores de LLM
-├── evaluate.py            # Métricas de recuperação por artigo
-├── validate_pdf.py        # Validação da extração sem embeddings
-├── eval/questions.csv     # Perguntas e artigos esperados
-├── sample_data/           # PDF histórico utilizado nos testes
-├── tests/                 # Testes unitários e de integração
-├── data/                  # Índice e chunks locais (não versionados)
+CDC_RAG/
+├── app.py                   # Interface Streamlit da 1ª Unidade (ingestão + RAG)
+├── app_agent.py             # Interface Streamlit da 2ª Unidade (Agente + HITL + trajetória)
+├── agent/
+│   ├── __init__.py
+│   ├── schemas.py           # Pydantic (FatosCaso, PrazoInput, ReclamacaoInput) + SourceRegistry
+│   ├── tools.py             # buscar_cdc, extrair_fatos_caso, calcular_prazo, gerar_reclamacao
+│   ├── memory.py            # Janela por turnos completos + ficha estruturada (R2)
+│   ├── tracing.py           # Log JSONL em data/traces/ + formatação para UI (R3)
+│   └── build.py             # Fábrica de modelos, create_agent, HITL e limite de iterações
+├── eval_agent/
+│   ├── cenarios.csv         # 15 cenários de avaliação S1 × S2 × S3
+│   ├── baseline_rag.md      # Diagnóstico empírico do baseline ("12 dias") e conferência de artigos
+│   └── run_eval.py          # Executor S1, S2 (RAG reforçado) e S3 + planilha de revisão cega
+├── extract.py               # Extração PDF, isolamento da Lei 8.078 e auditoria
+├── chunking.py              # Chunking jurídico com offsets e metadados
+├── indexing.py              # ChromaDB versionado e manifesto ativo
+├── retrieval.py             # Vetorial, BM25, RRF, lookup, glossário e reranking
+├── llm.py                   # Perfis de LLM, SSRF guard e finalize_answer
+├── memory.py                # Memória de curto prazo da interface RAG (app.py)
+├── evaluate.py              # Métricas de recuperação por artigo único
+├── diagramas.md             # Diagramas Mermaid (1ª e 2ª Unidades)
+├── PLANEJAMENTO.md          # Planejamento completo do projeto
+├── tests/                   # 109 testes automatizados offline
+├── data/                    # Índice Chroma, traces JSONL e outputs (não versionados)
 ├── requirements.txt
-├── .env.example
-└── README.md
+└── .env.example
 ```
 
-## 9. Limitações e próximos passos de pesquisa
+---
 
-- A extração é baseada em texto selecionável e padrões de estrutura; PDFs escaneados exigem OCR externo e revisão humana.
-- A detecção de status não substitui uma análise jurídica completa de vigência, eficácia, redação dada e controle de constitucionalidade. Trechos com status desconhecido ou misto são tratados conservadoramente pelo filtro padrão.
-- O sistema registra o rótulo da versão informado pelo usuário, mas não consulta automaticamente alterações legislativas futuras.
-- A similaridade vetorial e o reranker são heurísticas de ordenação, não provas de pertinência jurídica.
-- A geração com LLM pode cometer erros. A resposta sempre deve ser conferida nas fontes oficiais indicadas.
-- Para produção, acrescente avaliação jurídica por especialistas, trilha de auditoria, versionamento imutável das fontes e observabilidade das chamadas do modelo.
+## 10. Limitações conhecidas
+
+- A extração depende de PDF com texto selecionável; PDFs escaneados exigem OCR externo.
+- O cálculo de prazos cobre as regras principais do CDC previstas no escopo (Arts. 18 § 1º, 26 I/II/§ 1º/§ 2º I/§ 3º, 27, 43 § 1º e 49) e não substitui análise jurídica de causas suspensivas/interruptivas específicas de cada caso concreto.
+- A qualidade do tool calling depende do modelo selecionado (modelos locais muito pequenos tendem a errar chamadas estruturadas; recomenda-se modelo ≥ 7B ou provedor em nuvem com temperatura baixa).
+- Não há persistência de casos entre sessões nem envio real de reclamações a serviços externos (fora de escopo decidido em `PLANEJAMENTO.md`).

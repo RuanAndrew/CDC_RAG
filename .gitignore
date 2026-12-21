@@ -224,4 +224,6 @@ __marimo__/
 
 data/chroma_db/
 data/processed/*.jsonl
+data/outputs/
+data/traces/
 eval/results.csv
