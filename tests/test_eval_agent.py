@@ -592,3 +592,40 @@ def test_eval_registra_tokens_em_s1_s2_fatos_faltantes_argumentos_e_atualiza_bas
     summary_text = artifacts["summary"].read_text(encoding="utf-8")
     assert "Fatos faltantes perguntados (I01–I03)" in summary_text
     assert "Argumentos corretos (datas/prazos)" in summary_text
+
+
+def test_fatos_perguntados_rejeita_resposta_afirmativa_e_blind_review_consolida(tmp_path: Path):
+    from eval_agent.run_eval import score_missing_facts_asked
+    from eval_agent.score_blind_review import summarize_blind_review
+
+    # Resposta expositiva (cita palavras-chave sem perguntar ao usuário) -> cobertura 0.0
+    expositiva = (
+        "Pelo Art. 49, em compras pela internet o prazo conta a partir do recebimento do produto, "
+        "e o consumidor deve entrar em contato com a loja."
+    )
+    ok, cov, missing = score_missing_facts_asked(
+        ["canal_compra", "data_recebimento", "contato_previo_fornecedor"], expositiva
+    )
+    assert ok is False
+    assert cov == 0.0
+    assert set(missing) == {"canal_compra", "data_recebimento", "contato_previo_fornecedor"}
+
+    # Consolidação da revisão cega
+    sheet = tmp_path / "sheet.csv"
+    key = tmp_path / "key.json"
+    sheet.write_text(
+        "blind_id,scenario_id,grupo,pergunta,resposta,"
+        "avaliador_a_classificacao_0_2,avaliador_a_fatos_faltantes_0_2,avaliador_a_qualidade_0_2,"
+        "avaliador_b_classificacao_0_2,avaliador_b_fatos_faltantes_0_2,avaliador_b_qualidade_0_2\n"
+        "B001,I01,caso_incompleto,Q,R1,0,0,1,0,0,1\n"
+        "B002,I01,caso_incompleto,Q,R3,2,2,2,2,2,2\n",
+        encoding="utf-8",
+    )
+    key.write_text(
+        json.dumps({"B001": {"scenario_id": "I01", "sistema": "S1"}, "B002": {"scenario_id": "I01", "sistema": "S3"}}),
+        encoding="utf-8",
+    )
+    stats, md = summarize_blind_review(sheet, key)
+    assert stats["filled_rows"] == 2
+    assert stats["exact_agreements"] == 6
+    assert "2.00" in md and "0.00" in md

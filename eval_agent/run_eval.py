@@ -290,18 +290,42 @@ def _normalize_date_str(value: Any) -> str | None:
     return raw
 
 
+_REQUEST_CUE_RE = re.compile(
+    r"\b(?:preciso\s+(?:saber|confirmar|de)|poderia\s+(?:informar|dizer|confirmar|responder)|"
+    r"me\s+(?:diga|informe|conte)|informe(?:-me)?|confirme(?:-me)?|"
+    r"qual\s+(?:foi|e|seria)|em\s+qual\s+data|quando\s+(?:voce|foi)|"
+    r"onde\s+(?:voce|foi)|voce\s+ja|ja\s+(?:entrou|procurou|reclamou|falou|contatou))\b",
+    re.I,
+)
+
+
+def _extract_question_segments(answer: str) -> str:
+    """Extrai apenas trechos em forma de pergunta ou pedido explícito de informação."""
+    plain = _plain_lower(answer)
+    # Quebra por linhas e pontuação final mantendo o marcador '?'
+    segments = re.split(r"(?<=[?!.])\s+|\n+", plain)
+    kept: list[str] = []
+    for seg in segments:
+        s = seg.strip()
+        if not s:
+            continue
+        if "?" in s or _REQUEST_CUE_RE.search(s):
+            kept.append(s)
+    return "\n".join(kept)
+
+
 def score_missing_facts_asked(
     expected_fields: list[str],
     answer: str,
 ) -> tuple[bool | None, float | None, list[str]]:
-    """Mede quantos fatos faltantes esperados foram efetivamente perguntados na resposta."""
+    """Mede quantos fatos faltantes esperados foram efetivamente perguntados (não apenas citados)."""
     if not expected_fields:
         return None, None, []
-    plain = _plain_lower(answer)
+    question_text = _extract_question_segments(answer)
     not_asked: list[str] = []
     for field_name in expected_fields:
         pattern = _MISSING_FACT_PATTERNS.get(field_name)
-        if pattern is None or not pattern.search(plain):
+        if pattern is None or not pattern.search(question_text):
             not_asked.append(field_name)
     covered = len(expected_fields) - len(not_asked)
     ratio = round(covered / len(expected_fields), 4)

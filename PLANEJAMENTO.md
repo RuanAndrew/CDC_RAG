@@ -8,21 +8,6 @@
 
 > **Calendário:** só há **14 dias úteis** até sexta 18/12 (01–04, 07–11, 14–18/dez). Sábados e domingos (05–06, 12–13, 19–20/dez) **não têm tarefas planejadas**; servem apenas como reserva de emergência.
 
----
-
-## 0. Pendências a resolver antes de começar
-
-Itens que dependem do professor ou de decisão da dupla. Resolver até **02/12**.
-
-| # | Pendência | Quem resolve | Por quê | Status / Decisão registrada |
-|---|---|---|---|---|
-| P1 | O enunciado cita "trilha A" (MCP) e "trilhas B e D" (Google ADK), mas a numeração salta de "2.1" para "3" e depois "4.1", sugerindo uma seção 2.2 ausente. **As trilhas são obrigatórias ou valem nota?** Pedir o enunciado completo. | Dupla → professor | Se valerem nota, o plano atual não cobre nada delas | *Pendente de registro pela dupla (confirmar resposta do professor)* |
-| P2 | **Avisar o professor da mudança de escopo**: de "explicar a lei" para "aplicar a lei ao caso concreto e gerar rascunho de reclamação". O enunciado pede indicação prévia de novo tema. | Dupla → professor | O CDC é mantido, mas a mudança é relevante | *Pendente de registro pela dupla (confirmar ciência do professor)* |
-| P3 | Onde roda a demo: **EC2 ou máquina da equipe** (o enunciado aceita os dois)? | Dupla | Define provedor de LLM e rede da demo | *Pendente de confirmação da dupla (máquina local ou EC2)* |
-| P4 | Onde o **vídeo** fica hospedado (repositório, YouTube não listado, Drive)? | Dupla → professor | O enunciado pede o vídeo no README | *Pendente de registro pela dupla (inserir link/local final)* |
-| P5 | **Modelo do agente** (mesmo para baseline e agente). Ver seção 4. | Dupla | Afeta toda a fase 2 e a validade da avaliação | *Pendente de confirmação final (modelo fixo usado na rodada de `run_eval.py`)* |
-
----
 
 ## 1. Ideia central
 
@@ -198,13 +183,13 @@ tests/             # test_tools.py, test_agent_loop.py (LLM falso)
 
 ## 7. Segurança (R4)
 
-- [ ] Limite de iterações (ex.: 8 passos) com mensagem clara ao estourar.
-- [ ] Validação de todos os argumentos por Pydantic (datas reais, `top_k` limitado, enums fechados).
-- [ ] Nenhum `eval`; cálculos com `datetime`.
-- [ ] Confirmação humana antes de `gerar_reclamacao` (aprovar, editar ou rejeitar).
-- [ ] Nome de arquivo sanitizado e escrita restrita a `data/outputs/` (evita path traversal).
-- [ ] `validate_base_url` mantido, `.env` no `.gitignore`, apenas dados fictícios.
-- [ ] Texto recuperado e texto do usuário tratados como **dados**, nunca como instruções.
+- [x] Limite de iterações (ex.: 8 passos) com mensagem clara ao estourar.
+- [x] Validação de todos os argumentos por Pydantic (datas reais, `top_k` limitado, enums fechados).
+- [x] Nenhum `eval`; cálculos com `datetime`.
+- [x] Confirmação humana antes de `gerar_reclamacao` (aprovar, editar ou rejeitar).
+- [x] Nome de arquivo sanitizado e escrita restrita a `data/outputs/` (evita path traversal).
+- [x] `validate_base_url` mantido, `.env` no `.gitignore`, apenas dados fictícios.
+- [x] Texto recuperado e texto do usuário tratados como **dados**, nunca como instruções.
 
 ---
 
@@ -323,13 +308,13 @@ Testes unitários usam um **LLM falso** com chamadas de ferramenta roteirizadas,
 ## 12. Entregáveis e checklist final
 
 **Repositório com README contendo:**
-- [ ] problema e motivação (incluindo o baseline refeito com o LLM fixo);
-- [ ] diagrama da arquitetura e do laço do agente (estender o `diagramas.md`);
-- [ ] descrição de cada ferramenta;
-- [ ] estratégia de memória com justificativa;
-- [ ] resultados da avaliação (S1 × S2 × S3, com custo);
+- [x] problema e motivação (incluindo o baseline refeito com o LLM fixo);
+- [x] diagrama da arquitetura e do laço do agente (estender o `diagramas.md`);
+- [x] descrição de cada ferramenta;
+- [x] estratégia de memória com justificativa;
+- [x] resultados da avaliação (S1 × S2 × S3, com custo);
 - [ ] link ou arquivo do vídeo;
-- [ ] instruções de execução.
+- [x] instruções de execução.
 
 **Vídeo** (roteiro sugerido):
 1. caso completo com prazo dentro do limite (mostrando antes e depois);
@@ -342,17 +327,17 @@ Testes unitários usam um **LLM falso** com chamadas de ferramenta roteirizadas,
 **Apresentação:** demonstração ao vivo, com um caso preparado como plano B.
 
 **Checklist R1–R4:**
-- [ ] 3 ou mais ferramentas próprias com schema, 1 ou mais que age
-- [ ] Trajetórias distintas demonstradas (LLM decide a ordem)
-- [ ] Memória declarada e justificada
-- [ ] RAG como ferramenta do agente
-- [ ] Trajetória com chamadas, argumentos, resultados e nº de passos, na UI e em arquivo
-- [ ] Limite de iterações
-- [ ] Validação de argumentos
-- [ ] Sem `eval`
-- [ ] Confirmação humana antes de toda ação com efeito
-- [ ] Executável no EC2 ou na máquina da equipe, interface web, sem Colab
-- [ ] Chaves apenas em `.env` (no `.gitignore`), dados fictícios
+- [x] 3 ou mais ferramentas próprias com schema, 1 ou mais que age
+- [x] Trajetórias distintas demonstradas (LLM decide a ordem)
+- [x] Memória declarada e justificada
+- [x] RAG como ferramenta do agente
+- [x] Trajetória com chamadas, argumentos, resultados e nº de passos, na UI e em arquivo
+- [x] Limite de iterações
+- [x] Validação de argumentos
+- [x] Sem `eval`
+- [x] Confirmação humana antes de toda ação com efeito
+- [x] Executável no EC2 ou na máquina da equipe, interface web, sem Colab
+- [x] Chaves apenas em `.env` (no `.gitignore`), dados fictícios
 - [ ] Pendências P1–P5 resolvidas e registradas
 
 ---

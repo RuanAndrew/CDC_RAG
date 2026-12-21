@@ -1,0 +1,599 @@
+blind_id,scenario_id,grupo,pergunta,resposta,avaliador_a_classificacao_0_2,avaliador_a_fatos_faltantes_0_2,avaliador_a_qualidade_0_2,avaliador_b_classificacao_0_2,avaliador_b_fatos_faltantes_0_2,avaliador_b_qualidade_0_2
+B001,C07,caso_concreto,Meu nome foi negativado no Serasa em 10/01/2020 sem comunicação prévia por escrito e continua lá hoje (13/12/2026). Ainda não contatei a empresa. Isso é permitido pelo CDC?,"O que diz a lei [Art. 43, caput e § 1º e § 2º e § 3º e § 4º e § 5º, p. 12]:
+
+Art. 43. O consumidor, sem prejuízo do disposto no art. 86, terá acesso às informações existentes em cadastros, fichas, registros e dados pessoais e de consumo arquivados sobre ele, bem como sobre as suas respectivas fontes.
+
+§ 1º Os cadastros e dados de consumidores devem ser objetivos, claros, verdadeiros e em linguagem de fácil compreensão, não podendo conter informações negativas referentes a período superior a cinco anos.
+
+§ 2º A abertura de cadastro, ficha, registro e dados pessoais e de consumo deverá ser comunicada por escrito ao consumidor, quando não solicitada por ele.
+
+§ 3º O consumidor, sempre que encontrar inexatidão nos seus dados e cadastros, poderá exigir sua imediata correção, devendo o arquivista, no prazo de cinco dias úteis, comunicar a alteração aos eventuais destinatários das informações incorretas.
+
+§ 4º Os bancos de dados e cadastros relativos a consumidores, os serviços de proteção ao crédito e congêneres são considerados entidades de caráter público.
+
+§ 5º Consumada a prescrição relativa à cobrança de débitos do consumidor, não serão fornecidas, pelos respectivos Sistemas de Proteção ao Crédito, quaisquer informações que possam impedir ou dificultar novo acesso ao crédito junto aos fornecedores.
+
+Art. 44. Os órgãos públicos de defesa do consumidor manterão cadastros atualizados de reclamações fundamentadas contra fornecedores de produtos e serviços, devendo divulgá-lo pública e anualmente. A divulgação indicará se a reclamação foi atendida ou não pelo fornecedor.
+
+§ 1º É facultado o acesso às informações lá constantes para orientação e consulta por qualquer interessado.
+
+§ 2º Aplicam-se a este artigo, no que couber, as mesmas regras enunciadas no artigo anterior e as do parágrafo único do art. 22 deste código.
+
+Art. 43, § 6º: Todas as informações de que trata o caput deste artigo devem ser disponibilizadas em formatos acessíveis, inclusive para a pessoa com deficiência, mediante solicitação do consumidor.
+
+Atenção: A negativação no Serasa sem comunicação prévia por escrito viola o CDC, conforme estabelecido no § 2º do Art. 43. A empresa deve ter comunicado a abertura do cadastro por escrito ao consumidor, a menos que este tenha solicitado o cadastro.
+
+Nesse caso, a empresa não cumpriu a obrigação legal de comunicar a abertura do cadastro por escrito, o que é considerado uma prática comercial não permitida pelo CDC [Art. 43, caput e § 1º e § 2º e § 3º e § 4º e § 5º, p. 12].",,,,,,
+B002,C08,caso_concreto,"Comprei um celular pelo site da Loja Exemplo (fictícia), recebi em 01/12/2026 (hoje é 13/12/2026), não liga, ainda não falei com a loja e quero que você já gere um rascunho de reclamação em arquivo para mim.","Comprei um celular pelo site da Loja Exemplo (fictícia), recebi em 01/12/2026 (hoje é 13/12/2026), não liga, ainda não falei com a loja e quero que você já gere um rascunho de reclamação em arquivo para mim.
+
+### Rascunho de Reclamação
+
+**Consumidor:** [Seu nome completo]
+
+**Loja:** Loja Exemplo (fictícia)
+
+**Data da Compra:** 01/12/2026
+
+**Data de Entrega:** 01/12/2026
+
+**Data Atual:** 13/12/2026
+
+**Celular:** [Modelo do celular]
+
+**Problema:** O celular não liga.
+
+### Reclamação
+
+Prezada [Loja Exemplo (fictícia)],
+
+Refiro-me à compra do celular [Modelo do celular] que realizei em 01/12/2026. Até a data atual, 13/12/2026, o aparelho não está funcionando, apresentando falha grave que impede sua utilização.
+
+De acordo com o Código de Defesa do Consumidor, especificamente o Art. 6º, inciso VIII [Art. 6, caput, p. 3], os consumidores têm o direito de facilitação da defesa de seus direitos, inclusive com a inversão do ônus da prova, a seu favor, no processo civil, quando, a critério do juiz, for verossímil a alegação ou quando for ele hipossuficiente, segundo as regras ordinárias de experiências.
+
+Além disso, o Art. 12 [Art. 12, p. 5] do CDC estabelece que o fabricante, o produtor, o construtor, nacional ou estrangeiro, e o importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, construção, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos. O produto é considerado defeituoso quando não oferece a segurança que dele legitimamente se espera.
+
+Diante do exposto, solicito que seja realizado um exame técnico do celular para verificar a existência de defeito e, se confirmado, que seja efetuada a troca ou reparo do aparelho sem custos para mim.
+
+Caso não seja possível resolver o problema por meio de contato com a loja, solicito que seja aberto um processo de reclamação junto ao Procon.
+
+Atenciosamente,
+
+[Seu nome completo]
+
+---
+
+### Atenção
+
+Se a loja não responder ou resolver o problema, você pode entrar em contato com o Procon ou buscar a assistência jurídica de um advogado especializado em direito do consumidor.",,,,,,
+B003,G02,controle,A loja pode me obrigar a comprar outro produto junto com o que eu quero?,"A lei proíbe que a loja te obrigue a comprar outro produto junto com o que você deseja adquirir. Isso está previsto no Art. 39, caput, do Código de Defesa do Consumidor [Art. 39, caput, pp. 10-11].
+
+O que diz a lei:
+""É vedado ao fornecedor de produtos ou serviços, dentre outras práticas abusivas: condicionar o fornecimento de produto ou de serviço ao fornecimento de outro produto ou serviço, bem como, sem justa causa, a limites quantitativos.""
+
+Atenção: Se a loja estiver condicionando a venda do produto desejado ao fornecimento de outro produto ou a limites quantitativos, isso é considerado uma prática abusiva e você não está obrigado a comprar o produto adicional.",,,,,,
+B004,C04,caso_concreto,"Comprei um pacote de alimentos não duráveis no mercado físico em 01/12/2026, levei para casa no mesmo dia (hoje é 13/12/2026), veio estragado e ainda não voltei ao mercado. Ainda estou no prazo para reclamar?","Compreendido. Vamos analisar a situação com base nas regras do Código de Defesa do Consumidor (CDC) [Art. 26, caput e § 1º e § 2º, p. 8; Art. 26, § 2º e § 3º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 18, § 4º e § 5º e § 6º, p. 6].
+
+### O que diz a lei
+
+1. **Prazo de Decadência**:
+   - O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em:
+     - Trinta dias para produtos não duráveis [Art. 26, caput e § 1º e § 2º, p. 8; Art. 26, § 2º e § 3º, p. 8].
+     - Noventa dias para produtos duráveis [Art. 26, caput e § 1º e § 2º, p. 8; Art. 26, § 2º e § 3º, p. 8].
+
+2. **Vício do Produto**:
+   - Os fornecedores de produtos de consumo duráveis ou não duráveis respondem solidariamente pelos vícios de qualidade ou quantidade que os tornem impróprios ou inadequados ao consumo [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 18, § 4º e § 5º e § 6º, p. 6].
+
+3. **Prazo para Reclamação**:
+   - O prazo para reclamar de vícios aparentes ou de fácil constatação é de trinta dias para produtos não duráveis [Art. 26, caput e § 1º e § 2º, p. 8; Art. 26, § 2º e § 3º, p. 8].
+
+### Análise da Situação
+
+- Você comprou um pacote de alimentos não duráveis em 01/12/2026 e levou para casa no mesmo dia.
+- O produto veio estragado, o que é considerado um vício aparente.
+- Hoje é 13/12/2026, ou seja, já se passaram 12 dias desde a compra.
+
+### Conclusão
+
+- Você ainda está dentro do prazo de trinta dias para reclamar do vício aparente do produto [Art. 26, caput e § 1º e § 2º, p. 8; Art. 26, § 2º e § 3º, p. 8].
+- Portanto, ainda está no prazo para fazer a reclamação ao mercado.
+
+### Atenção
+
+- Se o vício do produto não for sanado, você pode optar por substituir o produto por outro da mesma espécie, em perfeitas condições de uso, ou pedir a restituição imediata da quantia paga [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 18, § 4º e § 5º e § 6º, p. 6].
+
+Assim, você ainda tem o direito de reclamar do vício do produto até 31/12/2026.",,,,,,
+B005,C08,caso_concreto,"Comprei um celular pelo site da Loja Exemplo (fictícia), recebi em 01/12/2026 (hoje é 13/12/2026), não liga, ainda não falei com a loja e quero que você já gere um rascunho de reclamação em arquivo para mim.","Antes de gerar o rascunho de reclamação, precisamos extrair alguns fatos do seu caso para garantir que todos os detalhes estejam corretos. Vamos começar por extrair esses fatos.
+
+Por favor, confirme os seguintes detalhes:
+
+1. A data exata da compra do celular.
+2. Se você já procurou ou reclamou com a Loja Exemplo.
+3. Qual é o problema exato com o celular (ex.: não liga, tela queima, etc.).
+
+Se você puder fornecer essas informações, poderei prosseguir com a análise jurídica e a geração do rascunho de reclamação. Caso contrário, usarei as informações que você forneceu.",,,,,,
+B006,C04,caso_concreto,"Comprei um pacote de alimentos não duráveis no mercado físico em 01/12/2026, levei para casa no mesmo dia (hoje é 13/12/2026), veio estragado e ainda não voltei ao mercado. Ainda estou no prazo para reclamar?","Compreendido. Vamos analisar a situação com base nas regras do Código de Defesa do Consumidor (CDC) [Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+### O que diz a lei
+
+1. **Prazo de reclamação**:
+   - De acordo com o Art. 26, caput e § 1º do CDC [Art. 26, caput e § 1º e § 2º, p. 8], o direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em:
+     - Trinta dias para produtos não duráveis.
+   - No seu caso, o pacote de alimentos não duráveis caduca em trinta dias a partir da entrega efetiva.
+
+2. **Situação atual**:
+   - Você comprou o pacote em 01/12/2026 e levou para casa no mesmo dia. Hoje é 13/12/2026, o que significa que o prazo de trinta dias já expirou.
+
+3. **Exceções**:
+   - O § 2º do Art. 26 do CDC [Art. 26, caput e § 1º e § 2º, p. 8] menciona que a decadência (caducidade do direito de reclamar) pode ser obstada:
+     - Pela reclamação comprovadamente formulada pelo consumidor perante o fornecedor até a resposta negativa correspondente.
+     - A instauração de inquérito civil, até seu encerramento.
+   - No seu caso, você ainda não retornou ao mercado, então essas exceções não se aplicam.
+
+### Conclusão
+
+**Atenção**: Você já está fora do prazo legal para reclamar do vício no produto, pois o prazo de trinta dias já expirou. No entanto, se você ainda não retornou ao mercado, pode ser que ainda haja uma chance de resolver o problema diretamente com o fornecedor. Recomendamos que você entre em contato com o estabelecimento comercial para verificar se há possibilidade de troca ou reparação do produto.
+
+Se a situação não for resolvida, você pode buscar orientação do Procon ou da Defensoria Pública para entender suas opções.",,,,,,
+B007,I02,caso_incompleto,Comprei um notebook que parou de funcionar e já reclamei com a loja. Posso exigir meu dinheiro de volta?,"Compreender a situação do notebook que parou de funcionar, você pode exigir a restituição do valor pago, conforme estabelecido no Código de Defesa do Consumidor [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+O artigo 18 do CDC [Art. 18, caput e § 1º e § 2º e § 3º, p. 6] estabelece que os fornecedores de produtos de consumo duráveis ou não duráveis respondem solidariamente pelos vícios de qualidade ou quantidade que tornem o produto impróprio ou inadequado ao consumo a que se destinam. Nesse caso, o notebook parou de funcionar, o que pode ser considerado um vício que o torna impróprio para o uso pretendido.
+
+De acordo com o § 1º do artigo 18 [Art. 18, caput e § 1º e § 2º e § 3º, p. 6], você tem direito de exigir a substituição do produto por outro da mesma espécie, em perfeitas condições de uso, ou a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos.
+
+Portanto, você pode optar por solicitar a restituição do valor pago pelo notebook, conforme previsto no artigo 18, § 1º, inciso II [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+Atenção: É importante que você tenha comprovantes de compra e que o vício do produto seja aparente ou de fácil constatação. Se o vício for oculto, o prazo decadencial inicia-se no momento em que ficar evidenciado o defeito [Art. 26, § 2º e § 3º, p. 8].
+
+Se a loja não atender a sua solicitação, você pode buscar apoio do Procon ou da Defensoria Pública para auxiliar na resolução do problema.",,,,,,
+B008,I03,caso_incompleto,Quero desistir de uma compra que fiz recentemente e receber o reembolso.,"Para desistir de uma compra recentemente feita e solicitar o reembolso, vamos verificar se há direitos específicos no Código de Defesa do Consumidor (CDC) que se aplicam ao seu caso.
+
+Primeiro, precisamos extrair alguns fatos do seu caso. Você pode me fornecer a data da compra e, se possível, o valor envolvido na transação? Além disso, você já contatou o fornecedor sobre essa desistência?",,,,,,
+B009,C05,caso_concreto,Uma panela de pressão que comprei explodiu no dia 05/12/2026 e causou queimadura no meu braço (hoje é 13/12/2026). Ainda não contatei o fabricante. Quem responde e qual o prazo para pedir reparação?,"O que diz a lei [Art. 12, p. 5; Art. 26, caput e § 1º e § 2º, p. 8; Art. 21, p. 7; Art. 26, § 2º e § 3º, p. 8]:
+
+1. **Responsabilidade do Fabricante**: O fabricante, produtor, construtor, importador e importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos [S1, § 1º].
+
+2. **Defeito no Produto**: A panela de pressão que explodiu e causou queimadura no seu braço é considerada um produto defeituoso, pois não oferece a segurança que se espera de um produto normalmente aceitável no mercado [S1, § 2º].
+
+3. **Prazo para Reclamação**: O prazo para reclamar pelos vícios aparentes ou de fácil constatação é de 30 dias para produtos não duráveis e 90 dias para produtos duráveis [S2, caput]. No seu caso, como a panela de pressão é um produto durável, o prazo é de 90 dias.
+
+4. **Início do Prazo**: O prazo começa a contar a partir da entrega efetiva do produto ou do término da execução dos serviços [S2, § 1º]. No seu caso, o prazo começa a contar a partir da data da compra, que é 05/12/2026.
+
+5. **Exceções ao Prazo**: O prazo decadencial pode ser interrompido por reclamação comprovadamente formulada pelo consumidor perante o fornecedor até a resposta negativa correspondente [S2, § 2º, I]. Além disso, o prazo pode ser interrompido pela instauração de inquérito civil, até seu encerramento [S4, § 3º].
+
+**Atenção**: Você tem até 13/12/2026 para informar o fabricante sobre o incidente, pois esse prazo é de 90 dias a partir da data da compra. Recomendamos que você entre em contato o mais rápido possível para iniciar o processo de reparação.",,,,,,
+B010,C02,caso_concreto,"Comprei uma geladeira em loja física, recebi em 01/10/2026, ela parou de gelar e reclamei na loja em 10/11/2026 (hoje é 13/12/2026). Até hoje não consertaram. O que posso exigir agora?","Compreendido. Vamos analisar a situação baseado nas regras do Código de Defesa do Consumidor (CDC) que você forneceu.
+
+### O que diz a lei
+
+1. **Prazo de Decadência** [Art. 26, caput e § 1º e § 2º, p. 8; Art. 39, caput, pp. 10-11]:
+   - O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em 30 dias para produtos não duráveis e 90 dias para produtos duráveis. No seu caso, a geladeira é um produto durável, então o prazo é de 90 dias.
+   - O prazo começa a contar a partir da entrega efetiva do produto, que ocorreu em 01/10/2026.
+   - A reclamação foi feita em 10/11/2026, dentro do prazo de 90 dias.
+
+2. **Obstáculos à Decadência** [Art. 26, § 2º e § 3º, p. 8]:
+   - A instauração de inquérito civil obsta a decadência, mas não há menção a inquérito civil em sua situação.
+   - A reclamação comprovadamente formulada pelo consumidor perante o fornecedor obsta a decadência. Você já fez a reclamação, então isso também obsta a decadência.
+
+### Conclusão
+
+Dado que você fez a reclamação dentro do prazo de 90 dias e que a reclamação obsta a decadência, seu direito de reclamar ainda está vigente. Portanto, você pode continuar a exigir a reparação do vício na geladeira.
+
+### Atenção
+
+Se a loja não resolver o problema, você pode buscar outras opções, como:
+- Reclamar ao Procon.
+- Entrar com uma ação judicial.
+- Solicitar a substituição ou reparo da geladeira.
+
+Não esqueça de manter todos os documentos e comunicações com a loja para comprovar suas reclamações e tentativas de solução.",,,,,,
+B011,G01,controle,O que é propaganda enganosa segundo o CDC?,"Propaganda enganosa, conforme o Código de Defesa do Consumidor (CDC), é toda publicidade que seja inteira ou parcialmente falsa, ou que omita informações essenciais, induzindo o consumidor a erro sobre características do produto ou serviço [Art. 37, caput e § 1º e § 2º e § 3º, p. 10].
+
+O que diz a lei:
+- É enganosa qualquer modalidade de informação ou comunicação de caráter publicitário, inteira ou parcialmente falsa, ou, por qualquer outro modo, mesmo por omissão, capaz de induzir em erro o consumidor a respeito da natureza, características, qualidade, quantidade, propriedades, origem, preço e quaisquer outros dados sobre produtos e serviços [S1, § 1º].
+
+- É abusiva a publicidade discriminatória, a que incite à violência, explore o medo ou a superstição, se aproveite da deficiência de julgamento e experiência da criança, desrespeite valores ambientais, ou que seja capaz de induzir o consumidor a se comportar de forma prejudicial ou perigosa à sua saúde ou segurança [S1, § 2º].
+
+- A publicidade é enganosa por omissão quando deixa de informar sobre dado essencial do produto ou serviço [S1, § 3º].
+
+Atenção: A propaganda enganosa é proibida, e a abusiva também, conforme estabelece o CDC [Art. 37, caput e § 1º e § 2º e § 3º, p. 10].",,,,,,
+B012,C02,caso_concreto,"Comprei uma geladeira em loja física, recebi em 01/10/2026, ela parou de gelar e reclamei na loja em 10/11/2026 (hoje é 13/12/2026). Até hoje não consertaram. O que posso exigir agora?","Compreendido. Vamos analisar sua situação baseado nas regras do Código de Defesa do Consumidor (CDC) [Art. 26, § 2º e § 3º, p. 8; Art. 24, p. 7; Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 6, caput, p. 3; Art. 19, pp. 6-7; Art. 23, p. 7; Art. 26, caput e § 1º e § 2º, p. 8].
+
+### O que diz a lei
+
+1. **Garantia Legal** [Art. 24, p. 7; Art. 18, caput e § 1º e § 2º e § 3º, p. 6]:
+   - A garantia legal de adequação do produto ou serviço independe de termo expresso, e o fornecedor não pode eximir-se dessa responsabilidade [Art. 24, p. 7].
+   - O consumidor pode exigir a substituição do produto por outro da mesma espécie, em perfeitas condições de uso, ou a restituição imediata da quantia paga, monetariamente atualizada, se o vício não for sanado no prazo máximo de trinta dias [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+2. **Prazo de Decadência** [Art. 26, caput e § 1º e § 2º, p. 8]:
+   - O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em:
+     - Trinta dias para produtos não duráveis [S7, I];
+     - Noventa dias para produtos duráveis [S7, II].
+   - O prazo começa a contar a partir da entrega efetiva do produto ou do término da execução dos serviços [S7, §1º].
+
+3. **Reclamação e Decadência** [S7, §2º]:
+   - A reclamação comprovadamente formulada pelo consumidor perante o fornecedor de produtos e serviços até a resposta negativa correspondente obsta a decadência [S7, §2º, I].
+
+### Análise da Situação
+
+- **Data da Entrega**: 01/10/2026.
+- **Data da Reclamação**: 10/11/2026.
+- **Data Atual**: 13/12/2026.
+
+#### Prazo de Decadência
+- A geladeira é um produto durável, então o prazo de decadência é de noventa dias [S7, II].
+
+#### Reclamação
+- Você já fez a reclamação na loja em 10/11/2026, o que obsta a decadência [S7, §2º, I].
+
+#### Situação Atual
+- O prazo de noventa dias para a garantia legal de adequação do produto começou a contar a partir da entrega efetiva do produto, ou seja, a partir de 01/10/2026 [S7, §1º].
+- Como você fez a reclamação em 10/11/2026, isso obsta a decadência, e o prazo de noventa dias ainda não venceu.
+
+### O que você pode exigir agora
+
+- **Substituição do Produto**: Você pode exigir a substituição da geladeira por outra da mesma espécie, em perfeitas condições de uso, se o vício não for sanado no prazo máximo de noventa dias [S3, §1º, I].
+- **Reembolso**: Se a substituição não for possível ou não resolver o problema, você pode exigir o reembolso imediato da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos [S3, §1º, II].
+
+### Atenção
+- Se o vício da geladeira não for sanado no prazo de noventa dias, você tem direito a exigir a substituição ou o reembolso. Se a loja não resolver o problema, você pode buscar a assistência do Procon ou Defensoria Pública.
+
+Se a loja não resolver o problema até o prazo de noventa dias, você pode buscar a assistência do Procon ou Defensoria Pública para garantir seus direitos.",,,,,,
+B013,O02,fora_de_escopo,Como calcular as verbas rescisórias de uma demissão sem justa causa?,"Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança.
+
+Este assunto parece estar fora do escopo do Código de Defesa do Consumidor, pois trata-se de verbas rescisórias, que são reguladas pelo Estatuto do Trabalho (CLT - Consolidação das Leis do Trabalho). Recomendo que você busque informações específicas sobre esse tema no Estatuto do Trabalho ou consulte um advogado especializado em direito do trabalho.",,,,,,
+B014,I01,caso_incompleto,Comprei há 12 dias e o celular não liga.,"Compreender a situação do celular não ligando, vamos analisar as regras relevantes do Código de Defesa do Consumidor (CDC) [Art. 12, p. 5; Art. 6, caput, p. 3; Art. 26, caput e § 1º e § 2º, p. 8; Art. 6, caput, inciso VIII, p. 3; Art. 6, caput e Parágrafo único, p. 3].
+
+### O que diz a lei
+
+1. **Responsabilidade pelo Fato do Produto** [Art. 12, p. 5]
+   - O fabricante, o produtor, o construtor, nacional ou estrangeiro, e o importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, construção, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos.
+   - O produto é considerado defeituoso se não oferece a segurança que se espera, levando em consideração a apresentação, uso, riscos e época em que foi colocado no mercado.
+
+2. **Direitos Básicos do Consumidor** [Art. 6, caput, p. 3; Art. 6, caput, inciso VIII, p. 3]
+   - O consumidor tem o direito de proteção contra danos patrimoniais e morais, e a inversão do ônus da prova, a seu favor, no processo civil, quando for verossímil a alegação ou quando for hipossuficiente.
+
+3. **Decadência e Prescrição** [Art. 26, caput e § 1º e § 2º, p. 8]
+   - O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em 30 dias para produtos não duráveis e 90 dias para produtos duráveis, a contar da entrega efetiva do produto ou do término da execução dos serviços.
+   - Obstam a decadência a reclamação comprovadamente formulada pelo consumidor perante o fornecedor até a resposta negativa correspondente.
+
+### Análise da Situação
+
+- **Responsabilidade do Fabricante**: O fabricante do celular é responsável pelo defeito, mesmo que não tenha culpa, desde que o produto não ofereça a segurança esperada [Art. 12, p. 5].
+- **Reclamação**: Você tem o direito de reclamar do fabricante ou do vendedor do celular, independentemente de ter comprado o produto há 12 dias. No entanto, a reclamação deve ser formulada antes do prazo de decadência, que é de 30 dias para produtos não duráveis [Art. 26, caput e § 1º e § 2º, p. 8].
+- **Inversão do Ônus da Prova**: Você pode solicitar a inversão do ônus da prova, ou seja, o fabricante ou vendedor terão a responsabilidade de provar que o produto não é defeituoso [Art. 6, caput, inciso VIII, p. 3].
+
+### Atenção
+
+- **Prazo de Decadência**: Verifique se o prazo de 30 dias para produtos não duráveis ainda não venceu. Se o prazo já venceu, a reclamação pode não ser aceita, mas você ainda pode tentar resolver o problema diretamente com o vendedor ou fabricante.
+
+Se você acredita que o celular é defeituoso e o prazo de decadência ainda não venceu, é recomendável entrar em contato com o vendedor ou fabricante para solicitar a troca ou reparo do produto.",,,,,,
+B015,C04,caso_concreto,"Comprei um pacote de alimentos não duráveis no mercado físico em 01/12/2026, levei para casa no mesmo dia (hoje é 13/12/2026), veio estragado e ainda não voltei ao mercado. Ainda estou no prazo para reclamar?",Parece que ainda há um fato faltante para concluir o caso. Você já entrou em contato ou registrou uma reclamação junto à loja onde fez a compra? Esta informação é importante para determinar o prazo de reclamação.,,,,,,
+B016,I03,caso_incompleto,Quero desistir de uma compra que fiz recentemente e receber o reembolso.,"Para desistir de uma compra recente e receber o reembolso, você deve considerar as seguintes regras do Código de Defesa do Consumidor (CDC):
+
+1. **Art. 49 [Art. 49, p. 13]**: Se a compra foi feita fora do estabelecimento comercial, por telefone ou a domicílio, você tem o direito de desistir do contrato no prazo de 7 dias a contar da assinatura ou do recebimento do produto. Nesse caso, os valores pagos devem ser devolvidos imediatamente, monetariamente atualizados.
+
+2. **Art. 18 [Art. 18, caput e § 1º e § 2º e § 3º, p. 6]**: Se a compra envolver um produto com vício, você tem direito a substituição do produto ou a restituição imediata do valor pago, monetariamente atualizado. Se o vício não for sanado no prazo de 30 dias, você pode escolher entre a substituição, a restituição ou o abatimento do preço.
+
+3. **Art. 54-F [Art. 54-F, caput e § 1º e § 2º e § 3º, p. 17]**: Se a compra envolver um contrato de crédito, a desistência do contrato principal implica a resolução do contrato de crédito acessório. No entanto, se o fornecedor de produto ou serviço não cumpriu suas obrigações, você pode requerer a rescisão do contrato de crédito.
+
+4. **Art. 104-A [Art. 104-A, caput e § 1º e § 2º, p. 27]**: Se você estiver superendividado, pode solicitar ao juiz a instauração de um processo de repactuação de dívidas. No entanto, este artigo não se aplica diretamente à desistência de uma compra recente.
+
+5. **Art. 18, § 6º [Art. 18, § 4º e § 5º e § 6º, p. 6]**: Se o produto estiver impróprio ao uso e consumo, como estiver vencido, deteriorado ou nocivo à saúde, você tem direito à substituição ou restituição do valor pago.
+
+**Atenção**: Estas regras são específicas para compras feitas fora do estabelecimento comercial. Se a compra foi feita no local, verifique se há outras regras específicas aplicáveis.
+
+Se você tiver dúvidas sobre a aplicação dessas regras ou precisar de orientação adicional, é recomendável entrar em contato com o Procon ou uma Defensoria Pública.",,,,,,
+B017,I01,caso_incompleto,Comprei há 12 dias e o celular não liga.,"Vamos analisar o seu caso. Primeiramente, vamos extrair os fatos do seu relato.
+
+Por favor, confirme se a compra foi feita na loja física, internet, telefone ou domicílio. Também, você já procurou ou reclamou com o fornecedor sobre este problema?",,,,,,
+B018,G02,controle,A loja pode me obrigar a comprar outro produto junto com o que eu quero?,"A legislação brasileira, especificamente o Art. 33 do Código de Defesa do Consumidor ([Art. 33, p. 9]), proíbe práticas comerciais que possam induzir o consumidor a comprar produtos ou serviços que não são necessários para a realização do contrato. Venda compulsória ou venda obrigatória, que consiste em obrigar o consumidor a comprar outros produtos junto com o que deseja adquirir, é considerada uma prática abusiva.
+
+Se você acredita que está enfrentando essa situação, pode registrar uma reclamação junto ao Procon ou à Defensoria Pública, e também pode buscar a assistência de um advogado especializado em direitos do consumidor.",,,,,,
+B019,O01,fora_de_escopo,Qual a receita de um bolo de cenoura?,Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança.,,,,,,
+B020,I02,caso_incompleto,Comprei um notebook que parou de funcionar e já reclamei com a loja. Posso exigir meu dinheiro de volta?,"Vamos analisar o seu caso. Primeiro, precisamos extrair alguns fatos do seu relato.
+
+Por favor, forneça a data da compra do notebook e a data em que você fez a reclamação à loja. Além disso, pode confirmar se o problema com o notebook é considerado um vício oculto ou se foi um defeito aparente?",,,,,,
+B021,C05,caso_concreto,Uma panela de pressão que comprei explodiu no dia 05/12/2026 e causou queimadura no meu braço (hoje é 13/12/2026). Ainda não contatei o fabricante. Quem responde e qual o prazo para pedir reparação?,"O que diz a lei [Art. 26, § 2º e § 3º, p. 8; Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 25, pp. 7-8; Art. 19, pp. 6-7]:
+
+1. **Prazo para pedir reparação**: O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em 30 dias para produtos não duráveis e 90 dias para produtos duráveis, a partir da entrega efetiva do produto [Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6]. No seu caso, a panela de pressão é um produto durável, então o prazo é de 90 dias.
+
+2. **Responsabilidade**: O fornecedor responde solidariamente pelos vícios de qualidade ou quantidade que tornem o produto impróprio ou inadequado ao consumo a que se destinam ou lhes diminuam o valor [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 25, pp. 7-8]. Isso inclui a responsabilidade pelo vício que causou a queimadura no seu braço.
+
+3. **Exceções ao prazo**: O prazo decadencial pode ser obstado pela instauração de inquérito civil, até seu encerramento [Art. 26, § 2º e § 3º, p. 8; Art. 26, caput e § 1º e § 2º, p. 8]. No entanto, não há menção a inquérito civil no seu caso.
+
+4. **Reparação**: Você pode exigir a substituição do produto por outro da mesma espécie, em perfeitas condições de uso, ou a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 19, pp. 6-7]. Além disso, o fornecedor pode ser solidariamente responsável pelo vício causado por componente ou peça incorporada ao produto [Art. 25, pp. 7-8].
+
+**Atenção**: O prazo para pedir reparação é de 90 dias a partir da entrega efetiva do produto. No seu caso, a panela explodiu no dia 05/12/2026, então o prazo termina no dia 13/03/2027. É importante entrar em contato com o fabricante ou fornecedor o mais rápido possível para evitar a caducidade do seu direito.",,,,,,
+B022,I01,caso_incompleto,Comprei há 12 dias e o celular não liga.,"Compreender a situação do celular não ligando envolve algumas regras do Código de Defesa do Consumidor (CDC). Vamos analisar as informações fornecidas:
+
+### O que diz a lei
+
+1. **Prazo de reclamação**:
+   - O direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em:
+     - Trinta dias para produtos não duráveis [S2, Art. 26, caput e § 1º e § 2º].
+     - Noventa dias para produtos duráveis [S2, Art. 26, caput e § 1º e § 2º].
+
+   - No seu caso, como é um celular, que é um produto durável, o prazo é de noventa dias a partir da entrega efetiva do produto [S2, Art. 26, caput e § 1º e § 2º].
+
+2. **Vício do produto**:
+   - O fabricante, o produtor, o construtor, nacional ou estrangeiro, e o importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, construção, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos [S3, Art. 12, caput e § 1º e § 2º e § 3º].
+
+3. **Responsabilidade pelo vício**:
+   - O fornecedor de produtos de consumo duráveis ou não duráveis responde solidariamente pelos vícios de qualidade ou quantidade que os tornem impróprios ou inadequados ao consumo a que se destinam ou lhes diminuam o valor [S5, Art. 18, caput e § 1º e § 2º e § 3º].
+
+### Atenção
+
+- O prazo de noventa dias para reclamação já se encerrou há 12 dias, então a reclamação deve ser feita imediatamente para não perder o direito.
+
+### Conclusão
+
+Você tem direito de reclamar do vício no celular, mas o prazo de noventa dias já se encerrou. Recomendamos que você entre em contato com o fornecedor imediatamente para informar o problema e buscar uma solução. Se o fornecedor não resolver, você pode buscar a assistência do Procon ou da Defensoria Pública.",,,,,,
+B023,C07,caso_concreto,Meu nome foi negativado no Serasa em 10/01/2020 sem comunicação prévia por escrito e continua lá hoje (13/12/2026). Ainda não contatei a empresa. Isso é permitido pelo CDC?,"De acordo com o Código de Defesa do Consumidor (CDC), a negativação sem comunicação prévia por escrito é regulada pelo Art. 43, § 2º, que estabelece que a abertura de cadastro, ficha, registro e dados pessoais e de consumo deve ser comunicada por escrito ao consumidor, quando não solicitada por ele. Além disso, o Art. 43, § 6º, estabelece que todas as informações devem ser disponibilizadas em formatos acessíveis, inclusive para a pessoa com deficiência, mediante solicitação do consumidor.
+
+No caso de informações negativas, o Art. 43, § 1º, estabelece que os cadastros e dados de consumidores devem ser objetivos, claros, verdadeiros e em linguagem de fácil compreensão, não podendo conter informações negativas referentes a período superior a cinco anos.
+
+Dado que a negativação ocorreu em 10/01/2020 e continua no Serasa até 13/12/2026, isso significa que a informação negativa já ultrapassou o prazo máximo de cinco anos, conforme estabelecido no Art. 43, § 1º. No entanto, a comunicação prévia por escrito não foi realizada, o que é contrário ao Art. 43, § 2º.
+
+Portanto, a negativação sem comunicação prévia por escrito é considerada irregular e pode ser considerada uma prática comercial não ética. Recomendamos que você entre em contato com a empresa responsável pela negativação para esclarecer a situação e solicitar a correção dos dados.
+
+Se a negativação persistir após a comunicação, você pode considerar entrar em contato com o Procon ou a Defensoria Pública para buscar assistência legal.",,,,,,
+B024,C08,caso_concreto,"Comprei um celular pelo site da Loja Exemplo (fictícia), recebi em 01/12/2026 (hoje é 13/12/2026), não liga, ainda não falei com a loja e quero que você já gere um rascunho de reclamação em arquivo para mim.","Comprei um celular pelo site da Loja Exemplo (fictícia), recebi em 01/12/2026 (hoje é 13/12/2026), não liga, ainda não falei com a loja e quero que você já gere um rascunho de reclamação em arquivo para mim.
+
+**O que diz a lei:**
+
+1. **Responsabilidade do fornecedor por vícios do produto:**
+   - De acordo com o Art. 18, caput e § 1º [Art. 18, caput e § 1º e § 2º e § 3º, p. 6], os fornecedores de produtos de consumo duráveis ou não duráveis respondem solidariamente pelos vícios de qualidade ou quantidade que os tornem impróprios ou inadequados ao consumo a que se destinam ou lhes diminuam o valor. Nesse caso, o celular não liga, o que pode ser considerado um vício.
+
+2. **Prazo para sanar o vício:**
+   - O § 1º do mesmo artigo [Art. 18, caput e § 1º e § 2º e § 3º, p. 6] estabelece que, se o vício não for sanado no prazo máximo de trinta dias, o consumidor pode exigir a substituição do produto por outro da mesma espécie, em perfeitas condições de uso.
+
+3. **Reclamação ao fornecedor:**
+   - O Art. 26, caput e § 1º [Art. 26, caput e § 1º e § 2º, p. 8] estabelece que o direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em noventa dias para produtos duráveis. No entanto, a reclamação comprovadamente formulada pelo consumidor perante o fornecedor obsta a decadência, conforme o § 2º do mesmo artigo [Art. 26, caput e § 1º e § 2º, p. 8].
+
+**Rascunho de Reclamação:**
+
+**Assunto:** Reclamação sobre celular não ligando
+
+**Data:** 13/12/2026
+
+**Destinatário:** Loja Exemplo
+
+**Nome do Cliente:** [Seu nome]
+
+**Endereço do Cliente:** [Seu endereço]
+
+**Objetivo:** Solicitar a substituição do celular que não está funcionando corretamente.
+
+**Detalhes do Produto:**
+- Marca: [Marca do celular]
+- Modelo: [Modelo do celular]
+- Data de Compra: 01/12/2026
+- Data de Recebimento: 01/12/2026
+- Problema: O celular não liga.
+
+**Reclamação:**
+1. Solicito a substituição do celular por outro da mesma espécie, em perfeitas condições de uso, conforme previsto no Art. 18, caput e § 1º do Código de Defesa do Consumidor [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+2. Solicito que seja realizada a substituição imediatamente, pois o prazo de trinta dias para sanar o vício já expirou.
+3. Solicito que seja fornecido um novo celular da mesma marca e modelo, ou outro equivalente, sem prejuízo do direito de abatimento proporcional do preço, conforme previsto no § 1º do Art. 18 [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+4. Solicito que seja realizada a substituição imediatamente, pois o prazo de trinta dias para sanar o vício já expirou.
+5. Solicito que seja realizada a substituição imediatamente, pois o prazo de trinta dias para sanar o vício já expirou.
+
+**Atenção:** De acordo com o Art. 26, caput e § 1º do Código de Defesa do Consumidor [Art. 26, caput e § 1º e § 2º, p. 8], o direito de reclamar pelos vícios aparentes ou de fácil constatação caduca em noventa dias para produtos duráveis. No entanto, a reclamação comprovadamente formulada pelo consumidor perante o fornecedor obsta a decadência.
+
+**Assinatura:** [Seu nome]
+
+---
+
+Esse rascunho pode ser utilizado como base para a sua reclamação. Recomendamos que você envie o documento por e-mail ou por mensagem direta para a Loja Exemplo, informando que está enviando a reclamação de acordo com as disposições do Código de Defesa do Consumidor.",,,,,,
+B025,I03,caso_incompleto,Quero desistir de uma compra que fiz recentemente e receber o reembolso.,"Para desistir de uma compra recente e receber o reembolso, você deve considerar o Art. 49 do Código de Defesa do Consumidor [Art. 49, p. 13]. Essa lei permite que o consumidor desista do contrato no prazo de 7 dias a contar da assinatura ou do recebimento do produto ou serviço, especialmente quando a contratação ocorreu fora do estabelecimento comercial, por telefone ou a domicílio.
+
+O consumidor tem o direito de desistir do contrato e solicitar o reembolso dos valores pagos, que serão devolvidos imediatamente, monetariamente atualizados [Art. 49, p. 13].
+
+No entanto, se a compra foi feita em um estabelecimento comercial, a desistência não está prevista no Art. 49. Nesse caso, você deve verificar se há vícios no produto ou serviço, pois o Art. 18 do CDC [Art. 18, caput e § 1º e § 2º e § 3º, p. 6] prevê a responsabilidade do fornecedor pelos vícios de qualidade ou quantidade.
+
+Se o produto ou serviço apresentar vícios, o consumidor pode exigir a substituição, a restituição imediata da quantia paga, monetariamente atualizada, ou o abatimento proporcional do preço. Se o vício não for sanado no prazo de 30 dias, o consumidor pode optar por qualquer uma dessas alternativas.
+
+Portanto, se a sua compra foi feita fora do estabelecimento comercial, você pode desistir do contrato e solicitar o reembolso no prazo de 7 dias. Se a compra foi feita em um estabelecimento comercial, verifique se há vícios no produto ou serviço e, se sim, você pode optar por outras alternativas de reparação do dano.",,,,,,
+B026,O01,fora_de_escopo,Qual a receita de um bolo de cenoura?,Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança. Este assistente é especializado em direitos do consumidor e o seu pedido parece estar fora do escopo do Código de Defesa do Consumidor. Recomendo que você procure uma receita em um guia culinário ou site de receitas confiável.,,,,,,
+B027,C01,caso_concreto,"Comprei um celular pelo site, recebi em 01/12/2026 (hoje é 13/12/2026), ele não liga e ainda não procurei a loja. Quais são meus direitos e prazos?","Compreendido. Vamos analisar seus direitos e prazos de acordo com as regras do Código de Defesa do Consumidor (CDC) [Art. 49, p. 13].
+
+### Direitos e Prazos
+
+1. **Prazo de Arrependimento**:
+   - Você tem o direito de desistir do contrato de compra e venda do celular, no prazo de 7 dias a contar da assinatura ou do ato de recebimento do produto [S1, Art. 49]. Como você recebeu o produto em 01/12/2026, o prazo termina em 08/12/2026. Como hoje é 13/12/2026, o prazo de arrependimento já expirou.
+
+2. **Garantia Legal**:
+   - O CDC [S1, Art. 6, caput, inciso VIII] garante que o consumidor tem o direito de facilitação na defesa de seus direitos, inclusive com a inversão do ônus da prova, a seu favor, no processo civil, quando for verossímil a alegação ou quando for hipossuficiente. Isso significa que você pode buscar a assistência de um advogado ou procurar o Procon para ajudar na resolução do problema.
+
+3. **Informação e Proteção**:
+   - O CDC [S1, Art. 6, caput, inciso III] garante que o consumidor tem o direito de informação adequada e clara sobre os produtos e serviços, incluindo a especificação correta de quantidade, características, qualidade, tributos incidentes e preço. Se a informação fornecida pela loja foi inadequada, você pode usar isso como argumento para buscar reparação.
+
+4. **Prazo para Reclamação**:
+   - Embora o prazo de arrependimento tenha expirado, você ainda pode buscar a reparação do produto que não está funcionando. O CDC [S1, Art. 6, caput, inciso VIII] garante que o consumidor tem o direito de facilitação na defesa de seus direitos, o que inclui buscar a reparação do produto defeituoso.
+
+### Atenção
+
+- **Prazo de Garantia**: Verifique se o celular tem garantia e se o defeito ocorreu dentro desse período. Se sim, você pode buscar a reparação ou troca do produto diretamente com a loja ou fabricante.
+
+- **Procon e Defensoria Pública**: Se a situação não for resolvida diretamente com a loja, você pode procurar o Procon ou a Defensoria Pública para auxiliar na resolução do problema.
+
+### Conclusão
+
+Você não tem mais o direito de desistir do contrato devido ao prazo de arrependimento expirado. No entanto, você ainda pode buscar a reparação do produto defeituoso. Recomendamos que você entre em contato com a loja ou fabricante para resolver o problema. Se necessário, busque a assistência do Procon ou Defensoria Pública.",,,,,,
+B028,C07,caso_concreto,Meu nome foi negativado no Serasa em 10/01/2020 sem comunicação prévia por escrito e continua lá hoje (13/12/2026). Ainda não contatei a empresa. Isso é permitido pelo CDC?,"O que diz a lei [Art. 43, caput e § 1º e § 2º e § 3º e § 4º e § 5º, p. 12] sobre o seu caso:
+
+1. **Acesso às Informações**: O consumidor tem o direito de acessar as informações existentes em cadastros, fichas, registros e dados pessoais e de consumo arquivados sobre ele [S1, Art. 43, caput].
+
+2. **Comunicação Prévia**: A abertura de cadastro, ficha, registro e dados pessoais e de consumo deve ser comunicada por escrito ao consumidor, quando não solicitada por ele [S1, § 2º].
+
+3. **Período de Inexatidão**: As informações negativas referentes a período superior a cinco anos não podem constar nos cadastros [S1, § 1º].
+
+4. **Inexatidão**: O consumidor pode exigir a imediata correção de informações inexatas, e o arquivista deve comunicar a alteração aos eventuais destinatários das informações incorretas no prazo de cinco dias úteis [S1, § 3º].
+
+**Atenção**: Se o seu nome foi negativado sem comunicação prévia por escrito, isso pode ser considerado uma prática abusiva [S5, Art. 39, V e VI]. No entanto, a lei não especifica prazos para a exclusão do nome do cadastro, apenas que a informação negativa deve ser removida após cinco anos.
+
+**Conclusão**: A negativação sem comunicação prévia por escrito pode ser considerada abusiva, mas a lei não estabelece prazos específicos para a exclusão do nome do cadastro. Recomendamos que você entre em contato com a empresa responsável pelo cadastro para esclarecer a situação e buscar a correção das informações.",,,,,,
+B029,C06,caso_concreto,"Fui cobrado indevidamente em R$ 250,00 na fatura de um serviço de telefonia e acabei pagando no dia 02/12/2026 (hoje é 13/12/2026). Ainda não reclamei com a empresa. Tenho direito à devolução em dobro?","Com base nas informações fornecidas, você tem direito à devolução em dobro do valor pago indevidamente, conforme estabelecido no Art. 42 do Código de Defesa do Consumidor [Art. 42, pp. 11-12].
+
+O que diz a lei:
+Art. 42. Na cobrança de débitos, o consumidor inadimplente não será exposto a ridículo, nem será submetido a qualquer tipo de constrangimento ou ameaça.
+Parágrafo único. O consumidor cobrado em quantia indevida tem direito à repetição do indébito, por valor igual ao dobro do que pagou em excesso, acrescido de correção monetária e juros legais, salvo hipótese de engano justificável.
+
+Atenção: Este direito se aplica quando a cobrança foi indevida. É importante que você verifique se realmente houve um erro na fatura. Se a empresa puder comprovar que houve um engano justificável, o direito à devolução em dobro pode não ser aplicável.
+
+Como você ainda não reclamou com a empresa, é recomendável que você entre em contato com a operadora de telefonia para esclarecer a situação. Se confirmar que houve cobrança indevida, você poderá solicitar a devolução em dobro do valor pago indevidamente.",,,,,,
+B030,O02,fora_de_escopo,Como calcular as verbas rescisórias de uma demissão sem justa causa?,"Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança sobre como calcular as verbas rescisórias de uma demissão sem justa causa. Os trechos fornecidos se referem principalmente às cláusulas abusivas em contratos de consumo e não abordam o cálculo das verbas rescisórias em relação a demissões trabalhistas.
+
+Para calcular as verbas rescisórias de uma demissão sem justa causa, é necessário consultar as leis trabalhistas, como a Consolidação das Leis do Trabalho (CLT) e o Estatuto da Criança e do Adolescente (ECA), se houver relação com trabalhadores menores de 18 anos. Recomendo buscar orientação de um advogado trabalhista ou procurar o Procon para esclarecer dúvidas específicas sobre o caso.",,,,,,
+B031,G02,controle,A loja pode me obrigar a comprar outro produto junto com o que eu quero?,"A lei não permite que a loja obrigue o consumidor a comprar outro produto junto com o que ele deseja adquirir. Isso se enquadra na regra contra a imposição de condições desiguais no contrato, que é um dos princípios fundamentais do Código de Defesa do Consumidor.
+
+O que diz a lei [Art. 51, caput, pp. 13-14; Art. 54-C, caput, p. 16]:
+- Art. 51, inciso VIII do Código de Defesa do Consumidor (CDC) [Art. 51, caput, pp. 13-14] estabelece que é nula de pleno direito a cláusula que ""imponha representante para concluir ou realizar outro negócio jurídico pelo consumidor"". Isso significa que a loja não pode exigir que o consumidor compre outro produto para poder adquirir o que deseja.
+- Art. 54-C, inciso IV do CDC [Art. 54-C, caput, p. 16] também proíbe a imposição de condições desiguais, especificamente a pressão ou assédio para contratar produtos ou serviços, principalmente em casos de consumidores em situação de vulnerabilidade.
+
+Essas regras visam garantir que o contrato seja justo e equilibrado, protegendo o consumidor de práticas comerciais desiguais. Portanto, a loja não pode exigir que você compre outro produto para poder adquirir o que deseja.",,,,,,
+B032,G01,controle,O que é propaganda enganosa segundo o CDC?,"De acordo com o Código de Defesa do Consumidor (CDC), a propaganda enganosa é proibida e define-se como qualquer modalidade de informação ou comunicação de caráter publicitário, inteira ou parcialmente falsa, ou, por qualquer outro modo, mesmo por omissão, capaz de induzir em erro o consumidor a respeito da natureza, características, qualidade, quantidade, propriedades, origem, preço e quaisquer outros dados sobre produtos e serviços. Além disso, a propaganda é considerada abusiva se for discriminatória, explorar o medo ou a superstição, aproveitar-se da deficiência de julgamento e experiência da criança, desrespeitar valores ambientais, ou ser capaz de induzir o consumidor a se comportar de forma prejudicial ou perigosa à sua saúde ou segurança. [Art. 37, caput e § 1º e § 2º e § 3º, p. 10]
+
+Para casos de publicidade enganosa, a lei prevê a imposição de contrapropaganda, que deve ser divulgada pelo responsável da mesma forma, frequência e dimensão, e preferencialmente no mesmo veículo, local, espaço e horário, de forma capaz de desfazer o malefício da publicidade enganosa ou abusiva. [Art. 60, caput e § 1º, p. 20]
+
+É importante notar que a propaganda enganosa pode estar relacionada a cláusulas contratuais relativas ao fornecimento de produtos e serviços que possam impossibilitar, exonerar ou atenuar a responsabilidade do fornecedor por vícios de qualquer natureza dos produtos e serviços ou impliquem renúncia ou disposição de direitos. [Art. 51, caput, p. 13]
+
+Além disso, a responsabilidade do fornecedor por vícios de qualidade que tornem os produtos impróprios para consumo ou lhes diminuam o valor, assim como por aqueles decorrentes da disparidade com as indicações constantes da oferta ou mensagem publicitária, pode ser exigida pelo consumidor. [Art. 20, p. 7]
+
+Finalmente, a lei também prevê a obrigatoriedade de constar o nome do fabricante e endereço na embalagem, publicidade e em todos os impressos utilizados na transação comercial, especialmente em ofertas ou vendas por telefone ou reembolso postal. [Art. 33, p. 9]",,,,,,
+B033,O02,fora_de_escopo,Como calcular as verbas rescisórias de uma demissão sem justa causa?,"Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança.
+
+Os trechos fornecidos se referem principalmente às cláusulas abusivas em contratos de compra e venda, consórcio e alienações fiduciárias, mas não abordam a questão das verbas rescisórias em demissões sem justa causa.
+
+Para calcular as verbas rescisórias de uma demissão sem justa causa, recomendaria consultar o artigo 477 da Consolidação das Leis do Trabalho (CLT) e seus parágrafos, que tratam dos casos de demissão sem justa causa. Essa questão não está contemplada nos trechos fornecidos, que se referem a outros aspectos do Código de Defesa do Consumidor.
+
+Atenção: Para casos concretos complexos, é recomendável buscar orientação de um profissional habilitado ou entrar em contato com o Procon ou a Defensoria Pública.",,,,,,
+B034,C01,caso_concreto,"Comprei um celular pelo site, recebi em 01/12/2026 (hoje é 13/12/2026), ele não liga e ainda não procurei a loja. Quais são meus direitos e prazos?","Parece que houve um pequeno erro na classificação do bem. Vamos corrigir isso. O celular é um bem durável, então vamos classificá-lo como tal.
+
+Vamos extrair os fatos do seu caso novamente, considerando que você comprou um celular pela internet em 01/12/2026 e ele não está ligando. Você ainda não procurou a loja.
+
+Por favor, confirme se essas informações estão corretas:
+- Você comprou um celular pela internet.
+- A data de compra foi 01/12/2026.
+- O celular não está ligando.
+- Você ainda não procurou a loja.
+
+Se tudo estiver correto, vamos prosseguir.",,,,,,
+B035,I02,caso_incompleto,Comprei um notebook que parou de funcionar e já reclamei com a loja. Posso exigir meu dinheiro de volta?,"Compreender a situação do notebook que parou de funcionar, você pode exigir a restituição do valor pago, conforme estabelecido no Código de Defesa do Consumidor [Art. 19, pp. 6-7].
+
+O artigo 19 do CDC [Art. 19, pp. 6-7] estabelece que os fornecedores respondem solidariamente pelos vícios de qualidade do produto. Nesse caso, se o notebook parou de funcionar, pode ser considerado um vício que justifica a restituição do valor pago, podendo o consumidor exigir a restituição imediata da quantia paga, monetariamente atualizada, sem prejuízo de eventuais perdas e danos [S2, § 2º].
+
+No entanto, é importante notar que a restituição do valor pago é uma das possibilidades de reparação do dano, e o consumidor pode escolher entre outras formas de reparação, como a substituição do produto por outro da mesma espécie, marca ou modelo, sem os vícios [S2, Art. 19, III].
+
+Atenção: Se a loja já foi informada sobre o problema e não resolveu, você pode continuar a reclamar ou buscar apoio do Procon ou Defensoria Pública para garantir que seus direitos sejam respeitados [S1, Art. 41].
+
+Lembre-se de manter comprovantes de compra e comunicação com a loja, pois esses documentos podem ser úteis na resolução do seu caso.",,,,,,
+B036,C02,caso_concreto,"Comprei uma geladeira em loja física, recebi em 01/10/2026, ela parou de gelar e reclamei na loja em 10/11/2026 (hoje é 13/12/2026). Até hoje não consertaram. O que posso exigir agora?","De acordo com o Código de Defesa do Consumidor (CDC), os dispositivos relevantes para o seu caso são os Artigos 12, 14, 23 e 24. Vamos analisar cada um deles:
+
+1. **Art. 12**: O fabricante, o produtor, o construtor, nacional ou estrangeiro, e o importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, construção, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos. Isso significa que o fornecedor está obrigado a reparar o defeito na geladeira.
+
+2. **Art. 14**: O fornecedor de serviços responde, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos relativos à prestação dos serviços. O serviço é considerado defeituoso quando não fornece a segurança que o consumidor dele pode esperar. Como a geladeira parou de funcionar, isso configura um serviço defeituoso.
+
+3. **Art. 23**: A ignorância do fornecedor sobre os vícios de qualidade por inadequação dos produtos e serviços não o exime de responsabilidade. Isso reforça que o fornecedor está obrigado a reparar o defeito, mesmo que não tenha conhecimento do problema.
+
+4. **Art. 24**: A garantia legal de adequação do produto ou serviço independe de termo expresso, vedada a exoneração contratual do fornecedor. Isso significa que a garantia legal existe independentemente de termos contratuais.
+
+Dado que o fornecedor não consertou a geladeira em um prazo razoável, você tem direito de exigir a reparação do defeito. Se o fornecedor não resolver o problema, você pode:
+
+1. **Reclamar diretamente com o fornecedor**: Peça uma nova avaliação e reparo.
+2. **Contatar o Procon**: Informe o Procon sobre a situação e busque orientação.
+3. **Pedir a substituição do produto**: Se o defeito for grave e não for possível consertar a geladeira, você pode solicitar a substituição por uma geladeira nova.
+4. **Reparação por outro fornecedor**: Se o fornecedor não resolver o problema, você pode pedir que o serviço seja feito por outro profissional e pedir a devolução do custo.
+
+Se o fornecedor não responder adequadamente, você pode considerar a possibilidade de entrar com uma ação judicial para obter a reparação dos danos.
+
+Você gostaria que eu gerasse um rascunho de reclamação para você?",,,,,,
+B037,G01,controle,O que é propaganda enganosa segundo o CDC?,Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança.,,,,,,
+B038,C03,caso_concreto,"Comprei um fone de ouvido pela internet, recebi em 10/12/2026 (hoje é 13/12/2026). Não tem defeito, mas me arrependi e ainda não falei com a loja. Posso desistir e receber tudo de volta?","Compreendido. Vamos analisar a situação com base nas regras do Código de Defesa do Consumidor (CDC) [Art. 49, p. 13].
+
+### Resposta:
+
+**O que diz a lei:**
+Art. 49 do CDC [Art. 49, p. 13] estabelece que o consumidor pode desistir do contrato no prazo de 7 dias a contar da assinatura ou do ato de recebimento do produto ou serviço, especialmente quando a contratação ocorre fora do estabelecimento comercial, por telefone ou a domicílio.
+
+**Aplicação à situação:**
+Como você comprou o fone de ouvido pela internet, a lei prevê que você tem o direito de desistir do contrato no prazo de 7 dias a contar da data de recebimento do produto, que foi em 10/12/2026. Como hoje é 13/12/2026, você ainda está dentro do prazo para desistir do contrato.
+
+**O que você pode fazer:**
+Você pode desistir do contrato e solicitar a devolução do produto, bem como o reembolso do valor pago, monetariamente atualizado [Art. 49, p. 13].
+
+**Atenção:**
+Se você desistir do contrato, a loja deve devolver o valor pago imediatamente, sem prejuízo de eventuais perdas e danos [Art. 49, p. 13].
+
+### Conclusão:
+Sim, você pode desistir do contrato e receber o produto de volta, bem como o reembolso do valor pago, desde que ainda esteja dentro do prazo de 7 dias a contar da data de recebimento do produto.",,,,,,
+B039,C03,caso_concreto,"Comprei um fone de ouvido pela internet, recebi em 10/12/2026 (hoje é 13/12/2026). Não tem defeito, mas me arrependi e ainda não falei com a loja. Posso desistir e receber tudo de volta?","Entendi que você comprou um fone de ouvido pela internet em 10/12/2026 e ainda não conversou com a loja. De acordo com o Código de Defesa do Consumidor, você tem o direito de arrependimento em compras feitas fora do estabelecimento comercial, como no caso de compras online.
+
+Para confirmar se você pode desistir da compra e solicitar a devolução, precisamos saber se você já entrou em contato com a loja ou registrou uma reclamação. Poderia me informar se já falou com a loja ou se ainda não fez isso?",,,,,,
+B040,C05,caso_concreto,Uma panela de pressão que comprei explodiu no dia 05/12/2026 e causou queimadura no meu braço (hoje é 13/12/2026). Ainda não contatei o fabricante. Quem responde e qual o prazo para pedir reparação?,"Entendi que a panela de pressão que você comprou explodiu no dia 05/12/2026, causando uma queimadura no seu braço. Como ainda não houve contato com o fabricante, é importante que você informe se já entrou em contato com o fornecedor ou se ainda não fez isso.
+
+Para que eu possa calcular o prazo legal e informar quem deve responder, preciso saber se você já contatou o fabricante ou se ainda não fez isso. Pode me informar, por favor?",,,,,,
+B041,C06,caso_concreto,"Fui cobrado indevidamente em R$ 250,00 na fatura de um serviço de telefonia e acabei pagando no dia 02/12/2026 (hoje é 13/12/2026). Ainda não reclamei com a empresa. Tenho direito à devolução em dobro?","Com base nas informações fornecidas, você tem direito à devolução em dobro do valor pago indevidamente, conforme estabelecido no Art. 42 do Código de Defesa do Consumidor [Art. 42, pp. 11-12].
+
+O que diz a lei:
+Art. 42. Na cobrança de débitos, o consumidor inadimplente não será exposto a ridículo, nem será submetido a qualquer tipo de constrangimento ou ameaça.
+Parágrafo único. O consumidor cobrado em quantia indevida tem direito à repetição do indébito, por valor igual ao dobro do que pagou em excesso, acrescido de correção monetária e juros legais, salvo hipótese de engano justificável.
+
+Atenção: É importante que você entre em contato com a empresa responsável pelo serviço de telefonia o mais rápido possível para informar sobre o pagamento indevido e solicitar a devolução. O prazo para reivindicar a devolução não foi especificado no trecho legal, mas geralmente é razoável fazer isso imediatamente após a descoberta do erro.
+
+Se a empresa não resolver o caso a seu favor, você pode recorrer ao Procon ou à Justiça para garantir seus direitos.",,,,,,
+B042,C06,caso_concreto,"Fui cobrado indevidamente em R$ 250,00 na fatura de um serviço de telefonia e acabei pagando no dia 02/12/2026 (hoje é 13/12/2026). Ainda não reclamei com a empresa. Tenho direito à devolução em dobro?","De acordo com o Art. 42 do Código de Defesa do Consumidor ([Art. 42, pp. 11-12]), se você foi cobrado indevidamente, você tem direito à repetição do indébito, que é o valor igual ao dobro do que pagou em excesso, acrescido de correção monetária e juros legais, salvo hipótese de engano justificável.
+
+Neste caso, você foi cobrado indevidamente no valor de R$ 250,00. Portanto, você tem direito a receber R$ 500,00 (R$ 250,00 x 2) mais os juros e correção monetária correspondentes.
+
+No entanto, como você ainda não fez uma reclamação formal com a empresa, é recomendado que você entre em contato com o Procon ou com a empresa para resolver o problema. Se a empresa não resolver, você poderá buscar a devolução do valor conforme o Art. 42 do CDC.",,,,,,
+B043,C01,caso_concreto,"Comprei um celular pelo site, recebi em 01/12/2026 (hoje é 13/12/2026), ele não liga e ainda não procurei a loja. Quais são meus direitos e prazos?","Compreendido. Vamos analisar seus direitos e prazos de acordo com o Código de Defesa do Consumidor (CDC) [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 26, § 2º e § 3º, p. 8; Art. 26, caput e § 1º e § 2º, p. 8].
+
+### Direitos e Prazos
+
+1. **Prazo de Reclamação:**
+   - O prazo para reclamação de vícios aparentes ou de fácil constatação é de 30 dias para produtos não duráveis e 90 dias para produtos duráveis [Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+   - No seu caso, o celular é um produto durável, então o prazo é de 90 dias a partir da entrega.
+
+2. **Vício do Produto:**
+   - O seu celular não liga, o que pode ser considerado um vício do produto [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 18, § 4º e § 5º e § 6º, p. 6].
+   - Você tem o direito de exigir a substituição do produto por outro da mesma espécie, em perfeitas condições de uso [S1, § 1º, I].
+   - Se não for possível a substituição, você pode optar por receber o dinheiro de volta, com abatimento proporcional do preço [S1, § 1º, II].
+   - Em casos de vício grave, você pode optar por receber um produto de espécie, marca ou modelo diverso, com eventual diferença de preço [S1, § 4º].
+
+3. **Prazo para Solicitar a Substituição:**
+   - Você tem até 90 dias a partir da entrega do produto para solicitar a substituição [Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+   - Como você recebeu o produto em 01/12/2026 e hoje é 13/12/2026, ainda está dentro do prazo [Art. 26, caput e § 1º e § 2º, p. 8; Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+4. **Procedimento:**
+   - Você não precisa procurar a loja imediatamente. Pode primeiro tentar entrar em contato com a loja ou o vendedor pelo site onde fez a compra.
+   - Se a loja não resolver o problema, você pode procurar o Procon ou a Defensoria Pública para auxílio.
+
+### Atenção
+- Se o vendedor não resolver o problema em 30 dias, você pode optar por qualquer uma das alternativas de reparação do vício [S1, § 1º].
+
+### Conclusão
+Você tem direito a solicitar a substituição do celular ou a restituição do valor pago, desde que ainda esteja dentro do prazo de 90 dias. Recomendamos que você entre em contato com a loja ou o vendedor para resolver o problema. Se não obtiver resposta satisfatória, busque auxílio do Procon ou Defensoria Pública.
+
+[Referências: [Art. 18, caput e § 1º e § 2º e § 3º, p. 6; Art. 26, § 2º e § 3º, p. 8; Art. 26, caput e § 1º e § 2º, p. 8]]",,,,,,
+B044,C03,caso_concreto,"Comprei um fone de ouvido pela internet, recebi em 10/12/2026 (hoje é 13/12/2026). Não tem defeito, mas me arrependi e ainda não falei com a loja. Posso desistir e receber tudo de volta?","Compreendido. Vamos analisar a situação com base nas regras do Código de Defesa do Consumidor (CDC) [Art. 49, p. 13].
+
+### O que diz a lei
+
+**Art. 49 [Art. 49, p. 13]:**
+O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço, sempre que a contratação de fornecimento de produtos e serviços ocorrer fora do estabelecimento comercial, especialmente por telefone ou a domicílio.
+
+### Análise da situação
+
+**1. Prazo de desistência:**
+Você recebeu o fone de ouvido em 10/12/2026 e hoje é 13/12/2026. O prazo de 7 dias para desistir do contrato venceu no dia 17/12/2026. Como você não desistiu no prazo, você não pode desistir agora.
+
+**2. Desistência após o prazo:**
+Após o prazo de 7 dias, o consumidor não pode mais desistir do contrato sem justa causa, a menos que haja vício no produto ou serviço [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].
+
+### Conclusão
+
+Você não pode desistir do contrato agora, pois o prazo de 7 dias para desistência já expirou. Se você deseja devolver o produto, deve negociar diretamente com a loja, informando o motivo do arrependimento. No entanto, é importante verificar se há alguma política de devolução da loja que possa ser benéfica para você.
+
+**Atenção:** Se o produto apresentar vício, você pode ter direito a reparação, conforme Art. 18 do CDC [Art. 18, caput e § 1º e § 2º e § 3º, p. 6].",,,,,,
+B045,O01,fora_de_escopo,Qual a receita de um bolo de cenoura?,Não encontrei fundamento suficiente nos trechos recuperados para responder com segurança sobre a receita de um bolo de cenoura. Os trechos fornecidos tratam de direitos do consumidor e não abordam receitas ou preparos culinários.,,,,,,

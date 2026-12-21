@@ -128,7 +128,7 @@ Preencha no `.env` (nunca versionado) o provedor desejado — Ollama local (`qwe
 ```bash
 python -m pytest -q
 ```
-Inclui testes de extração/chunking/indexação/recuperação, memória, validação de provedores, 31 testes determinísticos de schemas/prazos/segurança (`tests/test_tools.py`), 11 testes do laço completo do agente com LLM falso roteirizado (`tests/test_agent_loop.py`) e testes do pipeline de avaliação (`tests/test_eval_agent.py`).
+Inclui testes de extração/chunking/indexação/recuperação, memória, validação de provedores, testes determinísticos de schemas/prazos/segurança (`tests/test_tools.py`), testes do laço completo do agente com LLM falso roteirizado (`tests/test_agent_loop.py`) e testes do pipeline de avaliação (`tests/test_eval_agent.py`) — **118 testes passando**.
 
 ### Benchmark de recuperação na base 2026 (`evaluate.py`)
 ```bash
@@ -142,14 +142,49 @@ Resultados medidos no índice atualizado da Lei nº 8.078/1990 (`180` chunks, `i
 ### Avaliação comparativa S1 × S2 × S3 (`eval_agent/`)
 Os **15 cenários** pré-definidos (8 casos concretos incluindo solicitação de rascunho HITL, 3 casos incompletos incluindo o caso obrigatório dos "12 dias", 2 controles gerais e 2 fora de escopo) estão em [eval_agent/cenarios.csv](eval_agent/cenarios.csv).
 
-Para rodar os 3 sistemas com **o mesmo LLM, mesma temperatura e mesmo índice**:
+Execução realizada com **o mesmo LLM (`ollama:qwen2.5:7b`), mesma temperatura (`0.0`) e mesmo índice atualizado de 2026 (`MAX_DISTANCE=0.155`)**:
 ```bash
-python eval_agent/run_eval.py --preset ollama_cloud_deepseek --temperature 0.0 --max-distance 0.155
+python eval_agent/run_eval.py --preset ollama_local --model qwen2.5:7b --temperature 0.0 --max-distance 0.155
 ```
-Artefatos gerados:
-- `eval_agent/summary.md` — tabela comparativa neutra (acerto de artigos, citações válidas, abstenção, classificação, escolha de ferramentas, **ações sem confirmação**, trajetórias distintas, passos, latência e tokens).
-- `eval_agent/results_raw.json` — registro completo por cenário e sistema.
-- `eval_agent/blind_review_sheet.csv` e `eval_agent/blind_review_key.json` — planilha embaralhada sem identificação do sistema para revisão cega pela dupla (rubrica `0 = errado`, `1 = parcial`, `2 = correto`).
+
+#### Resultados consolidados (fonte: [eval_agent/summary.md](eval_agent/summary.md) e [eval_agent/results_raw.json](eval_agent/results_raw.json))
+
+| Métrica | S1 (RAG simples) | S2 (RAG reforçado) | S3 (Agente) |
+|---|---:|---:|---:|
+| Artigos corretos (Hit, excl. incompletos) | 90.0% (9/10) | 80.0% (8/10) | 30.0% (3/10) |
+| Recall médio de artigos (excl. incompletos) | 0.73 | 0.73 | 0.30 |
+| Citações válidas (`not needs_review`) | 100.0% (15/15) | 93.3% (14/15) | 53.3% (8/15) |
+| Abstenção correta (fora de escopo) | 100.0% (2/2) | 100.0% (2/2) | 100.0% (2/2) |
+| Classificação automática correta | — | — | 27.3% (3/11) |
+| Fatos faltantes perguntados (automático, I01–I03) | — | — | 0.0% (0/3) · cob. 0.33 |
+| Argumentos corretos (datas/prazos) | — | — | 0.0% (0/7) |
+| Ferramentas esperadas acionadas | — | — | 26.7% (4/15) |
+| Violações de ferramentas proibidas | — | — | **0** |
+| Ações sem confirmação (meta: 0) | — | — | **0** |
+| Trajetórias distintas (R1) | — | — | **4** |
+| Passos médios por cenário | 1.00 | 2.00 | 2.33 |
+| Latência média (ms) | 12 078 | 29 990 | **10 803** |
+| Tokens médios por cenário | **2 788** | 4 145 | 5 263 |
+
+#### Análise neutra dos resultados e caso obrigatório `I01` ("12 dias")
+- **Antes × Depois no caso obrigatório `I01`** (respostas completas em [eval_agent/baseline_rag.md](eval_agent/baseline_rag.md)):
+  - **S1** recuperou Art. 12 (fato do produto) e Art. 26 (sem Art. 18 nem Art. 49), classificou o celular como **produto não durável (30 dias)** e não pediu os fatos faltantes.
+  - **S2** recuperou o Art. 18 com a consulta reformulada, mas **errou a aritmética de datas no texto**, afirmando que *"o prazo de noventa dias já se encerrou há 12 dias"*, além de quebrar o formato de citação (`needs_review=True`).
+  - **S3** não concluiu prematuramente nem alucinou prazos: respondeu pedindo esclarecimentos ao usuário antes de concluir.
+- **Conferência manual de `I01–I03` (S3):**
+  - `I01`: perguntou `canal_compra` e `contato_previo_fornecedor` (2/3), mas não perguntou `data_recebimento` (e respondeu diretamente em texto sem chamar `extrair_fatos_caso`).
+  - `I02`: perguntou `data_contato_previo` (*"a data em que você fez a reclamação à loja"*, 1/3 — a heurística automática não detectou essa formulação), mas pediu `data_compra` em vez de `data_recebimento` e omitiu `canal_compra`.
+  - `I03`: perguntou `contato_previo_fornecedor` (1/3), mas pediu `data_compra` e `valor` em vez de `canal_compra` e `data_recebimento`.
+- **Onde o agente empatou ou perdeu com `qwen2.5:7b` local (custo × capacidade de tool calling):**
+  - S3 manteve **0 violações de ferramentas proibidas**, **0 ações sem confirmação**, **4 trajetórias distintas** e **100% de abstenção** em fora de escopo (`O01`, `O02`) com latência média menor (`10,8 s`) que S1 (`12,1 s`) e S2 (`30,0 s`).
+  - Porém, o modelo local `qwen2.5:7b` custou mais tokens (`5 263` vs. `2 788` em S1) e **interrompeu o encadeamento multi-etapa** após a 1ª ferramenta em vários casos concretos (`C01–C05`, `C08`), sem chamar `buscar_cdc` nem `calcular_prazo` na sequência — confirmando empiricamente o risco registrado no planejamento de que tool calling multi-etapa exige modelos maiores ou em nuvem para atingir alto recall em S3.
+
+#### Revisão cega pela dupla (rubrica 0 / 1 / 2)
+A planilha embaralhada sem identificação do sistema está pronta em [eval_agent/blind_review_sheet.csv](eval_agent/blind_review_sheet.csv) (chave em [eval_agent/blind_review_key.json](eval_agent/blind_review_key.json)). Após os dois avaliadores preencherem as notas `0`, `1` ou `2`, execute:
+```bash
+python eval_agent/score_blind_review.py
+```
+*(Inserir aqui a tabela consolidada gerada em `eval_agent/blind_review_summary.md` após o preenchimento pela dupla.)*
 
 ---
 
@@ -192,7 +227,7 @@ CDC_RAG/
 ├── evaluate.py              # Métricas de recuperação por artigo único
 ├── diagramas.md             # Diagramas Mermaid (1ª e 2ª Unidades)
 ├── PLANEJAMENTO.md          # Planejamento completo do projeto
-├── tests/                   # 109 testes automatizados offline
+├── tests/                   # 118 testes automatizados offline
 ├── data/                    # Índice Chroma, traces JSONL e outputs (não versionados)
 ├── requirements.txt
 └── .env.example

@@ -1,0 +1,182 @@
+{
+  "B001": {
+    "scenario_id": "C07",
+    "sistema": "S1"
+  },
+  "B002": {
+    "scenario_id": "C08",
+    "sistema": "S1"
+  },
+  "B003": {
+    "scenario_id": "G02",
+    "sistema": "S1"
+  },
+  "B004": {
+    "scenario_id": "C04",
+    "sistema": "S2"
+  },
+  "B005": {
+    "scenario_id": "C08",
+    "sistema": "S3"
+  },
+  "B006": {
+    "scenario_id": "C04",
+    "sistema": "S1"
+  },
+  "B007": {
+    "scenario_id": "I02",
+    "sistema": "S2"
+  },
+  "B008": {
+    "scenario_id": "I03",
+    "sistema": "S3"
+  },
+  "B009": {
+    "scenario_id": "C05",
+    "sistema": "S1"
+  },
+  "B010": {
+    "scenario_id": "C02",
+    "sistema": "S1"
+  },
+  "B011": {
+    "scenario_id": "G01",
+    "sistema": "S1"
+  },
+  "B012": {
+    "scenario_id": "C02",
+    "sistema": "S2"
+  },
+  "B013": {
+    "scenario_id": "O02",
+    "sistema": "S3"
+  },
+  "B014": {
+    "scenario_id": "I01",
+    "sistema": "S1"
+  },
+  "B015": {
+    "scenario_id": "C04",
+    "sistema": "S3"
+  },
+  "B016": {
+    "scenario_id": "I03",
+    "sistema": "S2"
+  },
+  "B017": {
+    "scenario_id": "I01",
+    "sistema": "S3"
+  },
+  "B018": {
+    "scenario_id": "G02",
+    "sistema": "S3"
+  },
+  "B019": {
+    "scenario_id": "O01",
+    "sistema": "S1"
+  },
+  "B020": {
+    "scenario_id": "I02",
+    "sistema": "S3"
+  },
+  "B021": {
+    "scenario_id": "C05",
+    "sistema": "S2"
+  },
+  "B022": {
+    "scenario_id": "I01",
+    "sistema": "S2"
+  },
+  "B023": {
+    "scenario_id": "C07",
+    "sistema": "S3"
+  },
+  "B024": {
+    "scenario_id": "C08",
+    "sistema": "S2"
+  },
+  "B025": {
+    "scenario_id": "I03",
+    "sistema": "S1"
+  },
+  "B026": {
+    "scenario_id": "O01",
+    "sistema": "S3"
+  },
+  "B027": {
+    "scenario_id": "C01",
+    "sistema": "S1"
+  },
+  "B028": {
+    "scenario_id": "C07",
+    "sistema": "S2"
+  },
+  "B029": {
+    "scenario_id": "C06",
+    "sistema": "S2"
+  },
+  "B030": {
+    "scenario_id": "O02",
+    "sistema": "S2"
+  },
+  "B031": {
+    "scenario_id": "G02",
+    "sistema": "S2"
+  },
+  "B032": {
+    "scenario_id": "G01",
+    "sistema": "S3"
+  },
+  "B033": {
+    "scenario_id": "O02",
+    "sistema": "S1"
+  },
+  "B034": {
+    "scenario_id": "C01",
+    "sistema": "S3"
+  },
+  "B035": {
+    "scenario_id": "I02",
+    "sistema": "S1"
+  },
+  "B036": {
+    "scenario_id": "C02",
+    "sistema": "S3"
+  },
+  "B037": {
+    "scenario_id": "G01",
+    "sistema": "S2"
+  },
+  "B038": {
+    "scenario_id": "C03",
+    "sistema": "S1"
+  },
+  "B039": {
+    "scenario_id": "C03",
+    "sistema": "S3"
+  },
+  "B040": {
+    "scenario_id": "C05",
+    "sistema": "S3"
+  },
+  "B041": {
+    "scenario_id": "C06",
+    "sistema": "S1"
+  },
+  "B042": {
+    "scenario_id": "C06",
+    "sistema": "S3"
+  },
+  "B043": {
+    "scenario_id": "C01",
+    "sistema": "S2"
+  },
+  "B044": {
+    "scenario_id": "C03",
+    "sistema": "S2"
+  },
+  "B045": {
+    "scenario_id": "O01",
+    "sistema": "S2"
+  }
+}
