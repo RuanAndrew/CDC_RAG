@@ -565,8 +565,8 @@ class AgentSessionRunner:
         if not question:
             raise ValueError("Digite uma mensagem para o agente.")
 
-        # Registro de fontes é por execução (para manter IDs S# limpos em cada resposta)
-        self.source_registry.clear()
+        # Mantém source_registry acumulado na sessão para não invalidar [S#] de turnos anteriores
+        # (só é limpo em reset_session).
         self._last_turn_extrair_had_missing = False
 
         run_id = f"run_{time.strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:8]}"

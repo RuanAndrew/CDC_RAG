@@ -353,6 +353,59 @@ def test_regra_fundamentacao_alerta_quando_responde_sem_buscar_cdc(tmp_path: Pat
     assert "Revise" in res.warning
 
 
+def test_source_registry_persiste_entre_turnos_e_limpa_apenas_no_reset(tmp_path: Path):
+    model = ScriptedToolCallingModel(
+        responses=[
+            # Turno 1: busca vício -> S1 (Art. 18), S2 (Art. 26)
+            _ai(
+                tool_calls=[
+                    {
+                        "name": "buscar_cdc",
+                        "args": {"consulta": "vício do produto", "top_k": 2},
+                        "id": "tc_m1",
+                    }
+                ]
+            ),
+            _ai(content="O prazo de conserto é de 30 dias [S1] e a decadência é de 90 dias [S2]."),
+            # Turno 2: busca arrependimento -> deve registrar como S3 sem sobrescrever S1
+            _ai(
+                tool_calls=[
+                    {
+                        "name": "buscar_cdc",
+                        "args": {"consulta": "arrependimento 7 dias", "top_k": 2},
+                        "id": "tc_m2",
+                    }
+                ]
+            ),
+            _ai(
+                content=(
+                    "Além do prazo de 30 dias já visto antes [S1], para compra online há 7 dias de "
+                    "arrependimento [S3]."
+                )
+            ),
+        ]
+    )
+    runner = AgentSessionRunner(
+        chat_model=model,
+        retriever=_make_retriever(),
+        output_dir=tmp_path / "outputs",
+        traces_dir=tmp_path / "traces",
+    )
+
+    r1 = runner.run_turn("Qual o prazo de conserto para vício?")
+    assert "[Art. 18, § 1º, p. 6]" in r1.answer
+    assert len(runner.source_registry) == 2
+
+    r2 = runner.run_turn("E se eu comprei pela internet, vale arrependimento também?")
+    assert len(runner.source_registry) == 3
+    assert "[Art. 18, § 1º, p. 6]" in r2.answer
+    assert "[Art. 49, p. 13]" in r2.answer
+    assert r2.citation_report["needs_review"] is False
+
+    runner.reset_session()
+    assert len(runner.source_registry) == 0
+
+
 # --------------------------------------------------------------------------- HITL: aprovar, editar e rejeitar (R4)
 def _reclamacao_args(nome: str = "reclamacao_celular.md", fornecedor: str = "Loja Exemplo") -> dict[str, Any]:
     return {

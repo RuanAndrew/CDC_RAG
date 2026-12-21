@@ -226,7 +226,12 @@ def _classify_case(sheet: FatosCaso) -> tuple[ClassificacaoCaso, str, list[str]]
         )
 
     # 4. Vício vs. Arrependimento
-    has_defect = bool(_DEFECT_RE.search(desc))
+    sem_negacao = re.sub(
+        r"\b(?:nao\s+(?:tem|ha|apresenta|possui)\s+(?:nenhum\s+)?|sem\s+)(?:defeito|vicio|problema|falha)\w*",
+        "",
+        desc,
+    )
+    has_defect = bool(_DEFECT_RE.search(sem_negacao))
     has_withdrawal = bool(_WITHDRAWAL_RE.search(desc))
 
     if has_defect:
@@ -355,6 +360,7 @@ def calcular_prazo_core(params: PrazoInput) -> dict[str, Any]:
     tipo_prazo = ""
     data_inicio: date | None = None
     data_limite: date | None = None
+    decadencia_obstada = False
 
     if regra == RegraPrazo.ART_49_ARREPENDIMENTO:
         artigo_base = "Art. 49, caput, CDC"
@@ -435,10 +441,25 @@ def calcular_prazo_core(params: PrazoInput) -> dict[str, Any]:
 
         data_limite = data_inicio + timedelta(days=dias_prazo)
         if params.reclamacao_pendente_sem_resposta:
-            observacoes.append(
-                "Art. 26, § 2º, I: a reclamação comprovadamente formulada ao fornecedor obsta "
-                "a decadência até resposta negativa transmitida de forma inequívoca."
-            )
+            if params.data_contato_previo is not None:
+                if params.data_contato_previo <= data_limite:
+                    decadencia_obstada = True
+                    observacoes.append(
+                        f"Art. 26, § 2º, I: a reclamação formulada em {_format_br_date(params.data_contato_previo)} "
+                        f"(dentro do prazo limite de {_format_br_date(data_limite)}) obsta a decadência "
+                        "até resposta negativa transmitida de forma inequívoca."
+                    )
+                else:
+                    observacoes.append(
+                        f"Art. 26, § 2º, I: a reclamação em {_format_br_date(params.data_contato_previo)} "
+                        f"ocorreu após a data-limite ({_format_br_date(data_limite)}) e, portanto, não obstou a decadência."
+                    )
+            else:
+                observacoes.append(
+                    "Art. 26, § 2º, I: a reclamação comprovadamente formulada ao fornecedor obsta "
+                    "a decadência até resposta negativa transmitida de forma inequívoca "
+                    "(informe data_contato_previo para confirmar se foi feita dentro do prazo)."
+                )
 
     elif regra == RegraPrazo.ART_18_P1_SANAR_VICIO:
         artigo_base = "Art. 18, § 1º, CDC"
@@ -520,13 +541,17 @@ def calcular_prazo_core(params: PrazoInput) -> dict[str, Any]:
 
     assert data_inicio is not None and data_limite is not None
     dias_restantes = (data_limite - params.data_referencia).days
-    dentro_do_prazo = dias_restantes >= 0
-    if dias_restantes < 0:
-        status = "vencido"
-    elif dias_restantes == 0:
-        status = "vence_hoje"
+    if decadencia_obstada:
+        dentro_do_prazo = True
+        status = "decadencia_obstada"
     else:
-        status = "dentro_do_prazo"
+        dentro_do_prazo = dias_restantes >= 0
+        if dias_restantes < 0:
+            status = "vencido"
+        elif dias_restantes == 0:
+            status = "vence_hoje"
+        else:
+            status = "dentro_do_prazo"
 
     return {
         "ok": True,
@@ -538,9 +563,10 @@ def calcular_prazo_core(params: PrazoInput) -> dict[str, Any]:
         "data_limite": data_limite.isoformat(),
         "data_limite_br": _format_br_date(data_limite),
         "dias_restantes": dias_restantes,
-        "dias_atraso": abs(dias_restantes) if dias_restantes < 0 else 0,
+        "dias_atraso": 0 if dentro_do_prazo else abs(dias_restantes),
         "dentro_do_prazo": dentro_do_prazo,
         "status": status,
+        "decadencia_obstada": decadencia_obstada,
         "premissas": premissas,
         "observacoes": observacoes,
         "lembrete_verificacao": "Confirme a redação exata do dispositivo com `buscar_cdc` antes de afirmá-lo ao usuário.",

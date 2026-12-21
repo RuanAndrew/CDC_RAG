@@ -262,7 +262,32 @@ def _post_json(url: str, *, headers: dict[str, str], payload: dict[str, Any]) ->
         raise RuntimeError("O provedor retornou uma resposta que não é JSON válido.") from exc
 
 
-def generate_answer(
+def extract_usage_tokens(provider: str, data: dict[str, Any]) -> dict[str, int]:
+    """Extrai contagem de tokens (input, output, total) da resposta HTTP do provedor."""
+    provider_norm = provider.strip().lower()
+    inp = 0
+    out = 0
+    tot = 0
+    if provider_norm == "ollama":
+        inp = int(data.get("prompt_eval_count") or 0)
+        out = int(data.get("eval_count") or 0)
+        tot = inp + out
+    elif provider_norm in {"openai-compatible", "openai", "nvidia"}:
+        usage = data.get("usage") or {}
+        if isinstance(usage, dict):
+            inp = int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
+            out = int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
+            tot = int(usage.get("total_tokens") or (inp + out))
+    elif provider_norm == "anthropic":
+        usage = data.get("usage") or {}
+        if isinstance(usage, dict):
+            inp = int(usage.get("input_tokens") or 0)
+            out = int(usage.get("output_tokens") or 0)
+            tot = int(usage.get("total_tokens") or (inp + out))
+    return {"input_tokens": inp, "output_tokens": out, "total_tokens": tot}
+
+
+def generate_answer_with_usage(
     question: str,
     hits: list[dict[str, Any]],
     *,
@@ -274,13 +299,15 @@ def generate_answer(
     conversation_history: list[str] | None = None,
     memory_context: dict[str, Any] | None = None,
     max_tokens: int = DEFAULT_MAX_TOKENS,
-) -> str:
-    """Gera uma explicação fundamentada nos hits recuperados (com [S#] ainda não resolvidos;
-    use `finalize_answer` para convertê-los)."""
+) -> tuple[str, dict[str, int]]:
+    """Como `generate_answer`, retornando também o dicionário de uso de tokens."""
     if not question.strip():
         raise ValueError("Digite uma pergunta.")
     if not hits:
-        return "Não encontrei trechos legais para fundamentar uma resposta. Tente reformular a pergunta."
+        return (
+            "Não encontrei trechos legais para fundamentar uma resposta. Tente reformular a pergunta.",
+            {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0},
+        )
     if not model.strip():
         raise ValueError("Informe o nome do modelo de linguagem.")
 
@@ -293,6 +320,7 @@ def generate_answer(
     provider = provider.strip().lower()
     answer = ""
     truncated = False
+    usage = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
 
     if provider == "ollama":
         root = validate_base_url(base_url).rstrip("/")
@@ -316,6 +344,7 @@ def generate_answer(
         data = _post_json(url, headers={"Content-Type": "application/json"}, payload=payload)
         answer = ((data.get("message") or {}).get("content") or "").strip()
         truncated = data.get("done_reason") == "length"
+        usage = extract_usage_tokens(provider, data)
 
     elif provider in {"openai-compatible", "openai", "nvidia"}:
         root = validate_base_url(base_url).rstrip("/")
@@ -344,6 +373,7 @@ def generate_answer(
         else:
             answer = str(content or "").strip()
         truncated = choice.get("finish_reason") == "length"
+        usage = extract_usage_tokens(provider, data)
 
     elif provider == "anthropic":
         if not api_key.strip():
@@ -367,6 +397,7 @@ def generate_answer(
             if isinstance(part, dict) and part.get("type") == "text"
         ).strip()
         truncated = data.get("stop_reason") == "max_tokens"
+        usage = extract_usage_tokens(provider, data)
     else:
         raise ValueError(f"Provedor não suportado: {provider}")
 
@@ -379,6 +410,36 @@ def generate_answer(
         raise RuntimeError("O modelo retornou uma resposta vazia.")
     if truncated:
         answer += TRUNCATION_NOTE
+    return answer, usage
+
+
+def generate_answer(
+    question: str,
+    hits: list[dict[str, Any]],
+    *,
+    provider: str = "ollama",
+    model: str = "qwen2.5:7b",
+    base_url: str = "http://localhost:11434",
+    api_key: str = "",
+    temperature: float = 0.2,
+    conversation_history: list[str] | None = None,
+    memory_context: dict[str, Any] | None = None,
+    max_tokens: int = DEFAULT_MAX_TOKENS,
+) -> str:
+    """Gera uma explicação fundamentada nos hits recuperados (com [S#] ainda não resolvidos;
+    use `finalize_answer` para convertê-los)."""
+    answer, _ = generate_answer_with_usage(
+        question,
+        hits,
+        provider=provider,
+        model=model,
+        base_url=base_url,
+        api_key=api_key,
+        temperature=temperature,
+        conversation_history=conversation_history,
+        memory_context=memory_context,
+        max_tokens=max_tokens,
+    )
     return answer
 
 

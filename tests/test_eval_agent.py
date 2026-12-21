@@ -217,6 +217,7 @@ def test_pipeline_s1_s2_s3_e_artefatos_cegos_offline(tmp_path: Path):
         traces_dir=tmp_path / "traces",
     )
     assert r_s3_hitl.hitl_triggered is True
+    assert r_s3_hitl.citacoes_validas is None
     assert r_s3_hitl.acoes_sem_confirmacao == 0
     assert r_s3_hitl.classificacao_correta is True
     assert r_s3_hitl.ferramentas_esperadas_ok is True
@@ -262,3 +263,332 @@ def test_pipeline_s1_s2_s3_e_artefatos_cegos_offline(tmp_path: Path):
         assert len(rows) == 4
     key = json.loads(artifacts["blind_key"].read_text(encoding="utf-8"))
     assert len(key) == 4
+
+
+def test_eval_exclui_caso_incompleto_da_metrica_de_artigos_nos_tres_sistemas(tmp_path: Path):
+    scenarios = {sc.id: sc for sc in load_scenarios(DEFAULT_SCENARIOS_CSV)}
+    retriever = StubRetriever()
+    sc_i01 = scenarios["I01"]
+
+    r_s1 = run_s1_rag_simples(
+        sc_i01,
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        generate_fn=lambda q, hits, **kw: "Veja [S1].",
+    )
+    r_s2 = run_s2_rag_reforcado(
+        sc_i01,
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        rewrite_fn=lambda q, **kw: "vício celular",
+        generate_fn=lambda q, hits, **kw: "Veja [S1].",
+    )
+    s3_model = FakeModel(
+        responses=[
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {
+                        "name": "extrair_fatos_caso",
+                        "args": {
+                            "tipo_bem": "produto",
+                            "duravel": True,
+                            "descricao_problema": "Comprei há 12 dias e o celular não liga.",
+                        },
+                        "id": "i1",
+                    }
+                ],
+            ),
+            AIMessage(content="Preciso saber a data de recebimento, canal de compra e se já contatou a loja."),
+        ]
+    )
+    r_s3 = run_s3_agente(
+        sc_i01,
+        chat_model=s3_model,
+        retriever=retriever,
+        provider="fake",
+        model_name="fake-m",
+        temperature=0.0,
+        traces_dir=tmp_path / "traces",
+    )
+
+    assert r_s1.article_hit is None and r_s1.article_recall is None
+    assert r_s2.article_hit is None and r_s2.article_recall is None
+    assert r_s3.article_hit is None and r_s3.article_recall is None
+    assert r_s3.citacoes_validas is True
+
+
+def test_eval_citacoes_none_em_erro_ou_limite_e_resiliencia_de_api_em_s1_s2(tmp_path: Path):
+    scenarios = {sc.id: sc for sc in load_scenarios(DEFAULT_SCENARIOS_CSV)}
+    retriever = StubRetriever()
+    sc_c01 = scenarios["C01"]
+
+    def failing_api(*args, **kwargs):
+        raise RuntimeError("HTTP 503 Service Unavailable")
+
+    r_s1_err = run_s1_rag_simples(
+        sc_c01,
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        generate_fn=failing_api,
+    )
+    assert r_s1_err.status == "error"
+    assert r_s1_err.citacoes_validas is None
+    assert "503" in r_s1_err.erro
+
+    r_s2_err = run_s2_rag_reforcado(
+        sc_c01,
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        rewrite_fn=failing_api,
+        generate_fn=failing_api,
+    )
+    assert r_s2_err.status == "error"
+    assert r_s2_err.citacoes_validas is None
+    assert "503" in r_s2_err.erro
+
+    # S3 atingindo limite de iterações -> citacoes_validas deve ser None (não True)
+    class LoopingModel(BaseChatModel):
+        idx: int = 0
+        model_config = {"arbitrary_types_allowed": True}
+
+        @property
+        def _llm_type(self) -> str:
+            return "looping"
+
+        def bind_tools(self, tools: Any, **kwargs: Any):
+            return self
+
+        def _generate(self, messages: list[BaseMessage], **kwargs: Any) -> ChatResult:
+            self.idx += 1
+            return ChatResult(
+                generations=[
+                    ChatGeneration(
+                        message=AIMessage(
+                            content="",
+                            tool_calls=[
+                                {"name": "buscar_cdc", "args": {"consulta": "vício"}, "id": f"lp_{self.idx}"}
+                            ],
+                        )
+                    )
+                ]
+            )
+
+    r_s3_limit = run_s3_agente(
+        sc_c01,
+        chat_model=LoopingModel(),
+        retriever=retriever,
+        provider="fake",
+        model_name="fake-m",
+        temperature=0.0,
+        traces_dir=tmp_path / "traces",
+        max_iterations=2,
+    )
+    assert r_s3_limit.status == "iteration_limit"
+    assert r_s3_limit.citacoes_validas is None
+
+    # Artefatos continuam sendo gravados sem quebrar quando há erros e None
+    artifacts = write_evaluation_artifacts(
+        [r_s1_err, r_s2_err, r_s3_limit],
+        output_dir=tmp_path / "eval_out",
+        model_label="fake:m",
+        temperature=0.0,
+    )
+    summary_text = artifacts["summary"].read_text(encoding="utf-8")
+    assert "| C01 | caso_concreto | S1 | error |" in summary_text
+    assert "| C01 | caso_concreto | S3 | iteration_limit |" in summary_text
+
+
+def test_eval_registra_tokens_em_s1_s2_fatos_faltantes_argumentos_e_atualiza_baseline(tmp_path: Path):
+    import llm as llm_mod
+
+    # Extração de tokens por provedor em llm.py
+    assert llm_mod.extract_usage_tokens("ollama", {"prompt_eval_count": 120, "eval_count": 45})["total_tokens"] == 165
+    assert (
+        llm_mod.extract_usage_tokens(
+            "openai-compatible", {"usage": {"prompt_tokens": 200, "completion_tokens": 80, "total_tokens": 280}}
+        )["total_tokens"]
+        == 280
+    )
+    assert (
+        llm_mod.extract_usage_tokens("anthropic", {"usage": {"input_tokens": 150, "output_tokens": 50}})["total_tokens"]
+        == 200
+    )
+
+    scenarios = {sc.id: sc for sc in load_scenarios(DEFAULT_SCENARIOS_CSV)}
+    retriever = StubRetriever()
+
+    # S1 e S2 registrando tokens no cenário obrigatório I01
+    r_s1_i01 = run_s1_rag_simples(
+        scenarios["I01"],
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        generate_fn=lambda q, hits, **kw: ("Resposta S1 sobre o Art. 12 [S1].", {"total_tokens": 310}),
+    )
+    r_s2_i01 = run_s2_rag_reforcado(
+        scenarios["I01"],
+        retriever=retriever,
+        provider="fake",
+        model="fake-m",
+        base_url="http://localhost:11434",
+        api_key="",
+        temperature=0.0,
+        rewrite_fn=lambda q, **kw: ("vicio celular prazo decadencial", {"total_tokens": 90}),
+        generate_fn=lambda q, hits, **kw: ("Resposta S2 sobre vício [S1].", {"total_tokens": 410}),
+    )
+    assert r_s1_i01.tokens == 310
+    assert r_s2_i01.tokens == 500
+
+    # S3 em I01: mede cobertura de fatos faltantes perguntados
+    s3_i01_model = FakeModel(
+        responses=[
+            AIMessage(
+                content="",
+                tool_calls=[
+                    {
+                        "name": "extrair_fatos_caso",
+                        "args": {
+                            "tipo_bem": "produto",
+                            "duravel": True,
+                            "descricao_problema": "Comprei há 12 dias e o celular não liga.",
+                        },
+                        "id": "m1",
+                    }
+                ],
+                usage_metadata={"input_tokens": 100, "output_tokens": 40, "total_tokens": 140},
+            ),
+            AIMessage(
+                content=(
+                    "Para orientar corretamente, preciso confirmar: a compra foi pela internet ou loja física? "
+                    "Em qual data você recebeu o celular? Você já entrou em contato com a loja?"
+                ),
+                usage_metadata={"input_tokens": 120, "output_tokens": 60, "total_tokens": 180},
+            ),
+        ]
+    )
+    r_s3_i01 = run_s3_agente(
+        scenarios["I01"],
+        chat_model=s3_i01_model,
+        retriever=retriever,
+        provider="fake",
+        model_name="fake-m",
+        temperature=0.0,
+        traces_dir=tmp_path / "traces",
+    )
+    assert r_s3_i01.fatos_faltantes_perguntados_ok is True
+    assert r_s3_i01.fatos_faltantes_cobertura == 1.0
+    assert r_s3_i01.fatos_nao_perguntados == []
+
+    # S3 em C01: mede correção dos argumentos de calcular_prazo (certo vs. errado)
+    s3_c01_ok = run_s3_agente(
+        scenarios["C01"],
+        chat_model=FakeModel(
+            responses=[
+                AIMessage(
+                    content="",
+                    tool_calls=[
+                        {
+                            "name": "calcular_prazo",
+                            "args": {
+                                "regra": "art_26_ii_vicio_duravel",
+                                "data_recebimento": "2026-12-01",
+                                "data_referencia": "2026-12-13",
+                            },
+                            "id": "ok1",
+                        }
+                    ],
+                ),
+                AIMessage(content="Dentro do prazo."),
+            ]
+        ),
+        retriever=retriever,
+        provider="fake",
+        model_name="fake-m",
+        temperature=0.0,
+        traces_dir=tmp_path / "traces",
+    )
+    assert s3_c01_ok.argumentos_corretos is True
+    assert s3_c01_ok.erros_argumentos == []
+
+    s3_c01_bad = run_s3_agente(
+        scenarios["C01"],
+        chat_model=FakeModel(
+            responses=[
+                AIMessage(
+                    content="",
+                    tool_calls=[
+                        {
+                            "name": "calcular_prazo",
+                            "args": {
+                                "regra": "art_26_i_vicio_nao_duravel",
+                                "data_recebimento": "2026-12-05",
+                                "data_referencia": "2026-12-13",
+                            },
+                            "id": "bad1",
+                        }
+                    ],
+                ),
+                AIMessage(content="Calculado."),
+            ]
+        ),
+        retriever=retriever,
+        provider="fake",
+        model_name="fake-m",
+        temperature=0.0,
+        traces_dir=tmp_path / "traces",
+    )
+    assert s3_c01_bad.argumentos_corretos is False
+    assert len(s3_c01_bad.erros_argumentos) == 2
+
+    # write_evaluation_artifacts deve atualizar baseline_rag.md com respostas de S1, S2 e S3 de forma idempotente
+    out_dir = tmp_path / "eval_out"
+    out_dir.mkdir()
+    baseline_file = out_dir / "baseline_rag.md"
+    baseline_file.write_text("# Diagnóstico inicial\n\nTexto preservado.\n", encoding="utf-8")
+
+    artifacts = write_evaluation_artifacts(
+        [r_s1_i01, r_s2_i01, r_s3_i01, s3_c01_ok],
+        output_dir=out_dir,
+        model_label="fake:m",
+        temperature=0.0,
+    )
+    assert "baseline_rag" in artifacts
+    b_text = baseline_file.read_text(encoding="utf-8")
+    assert "Texto preservado." in b_text
+    assert "Resposta S1 sobre o Art. 12" in b_text
+    assert "Resposta S2 sobre vício" in b_text
+    assert "S3 — Agente CDC" in b_text
+
+    # Reexecutar deve substituir o bloco sem duplicar
+    write_evaluation_artifacts(
+        [r_s1_i01, r_s2_i01, r_s3_i01, s3_c01_ok],
+        output_dir=out_dir,
+        model_label="fake:m",
+        temperature=0.0,
+    )
+    b_text_2 = baseline_file.read_text(encoding="utf-8")
+    assert b_text_2.count("<!-- BASELINE_RESPONSES_START -->") == 1
+
+    summary_text = artifacts["summary"].read_text(encoding="utf-8")
+    assert "Fatos faltantes perguntados (I01–I03)" in summary_text
+    assert "Argumentos corretos (datas/prazos)" in summary_text

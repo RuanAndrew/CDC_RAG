@@ -14,13 +14,13 @@
 
 Itens que dependem do professor ou de decisão da dupla. Resolver até **02/12**.
 
-| # | Pendência | Quem resolve | Por quê |
-|---|---|---|---|
-| P1 | O enunciado cita "trilha A" (MCP) e "trilhas B e D" (Google ADK), mas a numeração salta de "2.1" para "3" e depois "4.1", sugerindo uma seção 2.2 ausente. **As trilhas são obrigatórias ou valem nota?** Pedir o enunciado completo. | Dupla → professor | Se valerem nota, o plano atual não cobre nada delas |
-| P2 | **Avisar o professor da mudança de escopo**: de "explicar a lei" para "aplicar a lei ao caso concreto e gerar rascunho de reclamação". O enunciado pede indicação prévia de novo tema. | Dupla → professor | O CDC é mantido, mas a mudança é relevante |
-| P3 | Onde roda a demo: **EC2 ou máquina da equipe** (o enunciado aceita os dois)? | Dupla | Define provedor de LLM e rede da demo |
-| P4 | Onde o **vídeo** fica hospedado (repositório, YouTube não listado, Drive)? | Dupla → professor | O enunciado pede o vídeo no README |
-| P5 | **Modelo do agente** (mesmo para baseline e agente). Ver seção 4. | Dupla | Afeta toda a fase 2 e a validade da avaliação |
+| # | Pendência | Quem resolve | Por quê | Status / Decisão registrada |
+|---|---|---|---|---|
+| P1 | O enunciado cita "trilha A" (MCP) e "trilhas B e D" (Google ADK), mas a numeração salta de "2.1" para "3" e depois "4.1", sugerindo uma seção 2.2 ausente. **As trilhas são obrigatórias ou valem nota?** Pedir o enunciado completo. | Dupla → professor | Se valerem nota, o plano atual não cobre nada delas | *Pendente de registro pela dupla (confirmar resposta do professor)* |
+| P2 | **Avisar o professor da mudança de escopo**: de "explicar a lei" para "aplicar a lei ao caso concreto e gerar rascunho de reclamação". O enunciado pede indicação prévia de novo tema. | Dupla → professor | O CDC é mantido, mas a mudança é relevante | *Pendente de registro pela dupla (confirmar ciência do professor)* |
+| P3 | Onde roda a demo: **EC2 ou máquina da equipe** (o enunciado aceita os dois)? | Dupla | Define provedor de LLM e rede da demo | *Pendente de confirmação da dupla (máquina local ou EC2)* |
+| P4 | Onde o **vídeo** fica hospedado (repositório, YouTube não listado, Drive)? | Dupla → professor | O enunciado pede o vídeo no README | *Pendente de registro pela dupla (inserir link/local final)* |
+| P5 | **Modelo do agente** (mesmo para baseline e agente). Ver seção 4. | Dupla | Afeta toda a fase 2 e a validade da avaliação | *Pendente de confirmação final (modelo fixo usado na rodada de `run_eval.py`)* |
 
 ---
 

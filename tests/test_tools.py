@@ -268,6 +268,30 @@ def test_extrair_fatos_caso_classifica_categorias_principais():
     assert negat["artigos_sugeridos_para_conferencia"] == ["43"]
 
 
+@pytest.mark.parametrize(
+    "descricao",
+    [
+        "Não tem defeito, mas me arrependi e quero desistir da compra.",
+        "O produto veio sem defeito algum, porém quero devolver.",
+        "Não apresenta nenhum vício ou problema, mas mudei de ideia e quero cancelar a compra.",
+    ],
+)
+def test_extrair_fatos_caso_defeito_negado_nao_vira_vicio(descricao: str):
+    res = extrair_fatos_caso_core(
+        FatosCaso(
+            tipo_bem=TipoBem.PRODUTO,
+            duravel=True,
+            canal_compra=CanalCompra.INTERNET,
+            data_recebimento=date(2026, 12, 10),
+            descricao_problema=descricao,
+            houve_dano_saude_seguranca=False,
+            contato_previo_fornecedor=False,
+        )
+    )
+    assert res["classificacao_sugerida"] == ClassificacaoCaso.ARREPENDIMENTO.value
+    assert res["artigos_sugeridos_para_conferencia"] == ["49"]
+
+
 # --------------------------------------------------------------------------- calcular_prazo
 def test_calcular_prazo_cenario_a_arrependimento_vencido_e_decadencia_ativa():
     art49 = calcular_prazo_core(
@@ -382,6 +406,42 @@ def test_calcular_prazo_vicio_aparente_vs_oculto_e_causa_obstativa():
     assert oculto["ok"] is True
     assert "§ 3º" in oculto["artigo_base"]
     assert any("§ 2º, I" in obs for obs in oculto["observacoes"])
+
+
+def test_calcular_prazo_decadencia_obstada_vs_reclamacao_tardia():
+    # Produto não durável recebido em 01/10/2026 -> data_limite = 31/10/2026.
+    # Reclamação feita em 20/10/2026 (dentro do prazo), ainda sem resposta em 13/12/2026 -> decadência obstada!
+    obstada = calcular_prazo_core(
+        PrazoInput(
+            regra=RegraPrazo.ART_26_I_VICIO_NAO_DURAVEL,
+            data_recebimento=date(2026, 10, 1),
+            data_contato_previo=date(2026, 10, 20),
+            data_referencia=date(2026, 12, 13),
+            reclamacao_pendente_sem_resposta=True,
+        )
+    )
+    assert obstada["ok"] is True
+    assert obstada["data_limite"] == "2026-10-31"
+    assert obstada["status"] == "decadencia_obstada"
+    assert obstada["decadencia_obstada"] is True
+    assert obstada["dentro_do_prazo"] is True
+    assert obstada["dias_atraso"] == 0
+
+    # Reclamação feita em 10/11/2026 (após data_limite 31/10/2026) -> não obsta decadência, segue vencido
+    tardia = calcular_prazo_core(
+        PrazoInput(
+            regra=RegraPrazo.ART_26_I_VICIO_NAO_DURAVEL,
+            data_recebimento=date(2026, 10, 1),
+            data_contato_previo=date(2026, 11, 10),
+            data_referencia=date(2026, 12, 13),
+            reclamacao_pendente_sem_resposta=True,
+        )
+    )
+    assert tardia["ok"] is True
+    assert tardia["status"] == "vencido"
+    assert tardia["decadencia_obstada"] is False
+    assert tardia["dentro_do_prazo"] is False
+    assert tardia["dias_atraso"] > 0
 
 
 def test_calcular_prazo_art_18_e_art_43():
