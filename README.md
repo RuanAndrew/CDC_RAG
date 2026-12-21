@@ -190,7 +190,7 @@ python eval_agent/score_blind_review.py
 
 ## 8. Vídeo de demonstração
 
-- **Link do vídeo:** *(adicionar após gravação — YouTube não listado / Drive / repositório)*
+- **Link do vídeo:** [Demonstração do Agente CDC — TEIA 2ª Unidade (YouTube)](https://youtu.be/G3yvnj8a4HI)
 - **Roteiro coberto:**
   1. Caso completo dentro do prazo decadencial com arrependimento vencido (antes × depois);
   2. Caso com prazo vencido (ex.: 30 dias do Art. 18 § 1º ultrapassados);
